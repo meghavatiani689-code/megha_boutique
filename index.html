@@ -1,0 +1,736 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Home - Megha Boutique</title>
+  <link rel="icon" href="favicon.ico" type="image/x-icon">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Poppins:wght@400;500;600&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Boutique Page Preloader -->
+  <div id="boutiqueLoader" aria-hidden="true">
+    <div class="loader-inner">
+      <div class="loader-ring">
+        <img src="android-chrome-512x512.png" alt="Megha Boutique" width="76" height="76" class="loader-logo">
+      </div>
+      <div class="loader-bar"><span></span></div>
+    </div>
+  </div>
+
+  <!-- 1. Dismissible offer strip -->
+  <div class="alert alert-dismissible fade show offer-strip text-center mb-0 rounded-0" role="alert">
+    Flat 20% off on your first order
+    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="alert" aria-label="Close"></button>
+  </div>
+
+  <!-- Navbar with Circular M Logo -->
+  <nav id="mainNav" class="navbar navbar-expand-lg bg-white sticky-top">
+    <div class="container-fluid px-lg-5">
+      <a class="navbar-brand d-flex align-items-center" href="index.html" aria-label="Megha Boutique">
+        <img src="favicon.ico" alt="Megha Boutique Logo" width="48" height="48" class="brand-logo-img">
+      </a>
+
+      <div class="d-flex align-items-center gap-3 ms-auto me-2 order-lg-last">
+        <a class="nav-icon position-relative" href="wishlist.html" aria-label="Wishlist">
+          <i class="fa fa-heart-o"></i><span class="badge rounded-pill nav-badge d-none" data-count="wishlist">0</span>
+        </a>
+        <a class="nav-icon position-relative" href="cart.html" aria-label="Cart">
+          <i class="fa fa-shopping-bag"></i><span class="badge rounded-pill nav-badge d-none" data-count="cart">0</span>
+        </a>
+      </div>
+
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarTogglerDemo01"
+        aria-controls="navbarTogglerDemo01" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <div class="collapse navbar-collapse" id="navbarTogglerDemo01">
+        <ul class="navbar-nav mx-auto mb-2 mb-lg-0">
+          <li class="nav-item">
+            <a class="nav-link active" href="index.html">Home</a>
+          </li>
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle " aria-current="page" href="#" role="button"
+              data-bs-toggle="dropdown" aria-expanded="false">Catalog</a>
+            <ul class="dropdown-menu">
+              <li><a class="dropdown-item" href="catalog.html">All dresses</a></li>
+              <li><a class="dropdown-item" href="catalog.html?category=suit">Suits</a></li>
+              <li><a class="dropdown-item" href="catalog.html?category=gown">Gowns</a></li>
+              <li><a class="dropdown-item" href="catalog.html?category=dress">Summer Dresses</a></li>
+              <li><a class="dropdown-item" href="catalog.html?category=anarkali">Anarkali</a></li>
+              <li><hr class="dropdown-divider"></li>
+              <li><a class="dropdown-item" href="catalog.html?category=jewellery">Jewellery</a></li>
+              <li><a class="dropdown-item" href="catalog.html?category=footwear">Heels &amp; Juttis</a></li>
+            </ul>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="collection.html">Collection</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="about.html">About</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="contact.html">Contact</a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <header class="hero hero-gradient">
+    <div class="container py-5">
+      <div class="row">
+        <div class="col-md-8 ms-auto text-md-end hero-animate">
+          <h1 class="display-4 fw-bold">Shop Your Best Dress</h1>
+          <p>Handpicked suits, gowns and summer dresses, stitched with care and made to make you feel special.</p>
+          <a class="btn btn-boutique" href="#products">VIEW MORE</a>
+        </div>
+      </div>
+    </div>
+    <div class="shots py-4">
+      <div class="container">
+        <div class="row g-3">
+          <div class="col-4 hero-shot" style="--delay: 0.1s;">
+            <img src="images/suit1.jpg" class="img-fluid rounded-4" alt="Pink embroidered suit" fetchpriority="high" decoding="async">
+          </div>
+          <div class="col-4 mt-3 hero-shot" style="--delay: 0.25s;">
+            <img src="images/gown1.jpg" class="img-fluid rounded-4" alt="Pastel princess gown" fetchpriority="high" decoding="async">
+          </div>
+          <div class="col-4 mt-5 hero-shot" style="--delay: 0.4s;">
+            <img src="images/dress1.jpg" class="img-fluid rounded-4" alt="Floral summer dress" fetchpriority="high" decoding="async">
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- 4. Category cards after hero -->
+  <section class="py-5 reveal" id="categories">
+    <div class="container">
+      <h2 class="text-center">Shop by Category</h2>
+      <p class="text-center mb-4">Explore our signature silhouettes</p>
+      <div class="row row-cols-1 row-cols-sm-2 row-cols-lg-4 g-4">
+        <div class="col">
+          <a href="#suit" class="text-decoration-none">
+            <div class="card category-card h-100">
+              <img src="images/suit1.jpg" class="card-img-top" alt="Suits" loading="lazy" decoding="async">
+              <div class="card-body text-center">
+                <h5 class="card-title mb-0">Suits</h5>
+              </div>
+            </div>
+          </a>
+        </div>
+        <div class="col">
+          <a href="#gown" class="text-decoration-none">
+            <div class="card category-card h-100">
+              <img src="images/gown1.jpg" class="card-img-top" alt="Gowns" loading="lazy" decoding="async">
+              <div class="card-body text-center">
+                <h5 class="card-title mb-0">Gowns</h5>
+              </div>
+            </div>
+          </a>
+        </div>
+        <div class="col">
+          <a href="#dress" class="text-decoration-none">
+            <div class="card category-card h-100">
+              <img src="images/dress1.jpg" class="card-img-top" alt="Summer Dresses" loading="lazy" decoding="async">
+              <div class="card-body text-center">
+                <h5 class="card-title mb-0">Dresses</h5>
+              </div>
+            </div>
+          </a>
+        </div>
+        <div class="col">
+          <a href="#anarkali" class="text-decoration-none">
+            <div class="card category-card h-100">
+              <img src="images/anarkali1.jpg" class="card-img-top" alt="Anarkali" loading="lazy" decoding="async">
+              <div class="card-body text-center">
+                <h5 class="card-title mb-0">Anarkali</h5>
+              </div>
+            </div>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. Trust strip -->
+  <section class="py-4 trust-strip reveal">
+    <div class="container">
+      <div class="row row-cols-2 row-cols-md-4 g-3 text-center">
+        <div class="col">
+          <div class="trust-item p-3 rounded-3 h-100">
+            <i class="fa fa-truck fs-4 mb-2 d-block"></i>
+            <strong class="d-block small">Free Delivery</strong>
+            <span class="small">On orders above &#8377;1999</span>
+          </div>
+        </div>
+        <div class="col">
+          <div class="trust-item p-3 rounded-3 h-100">
+            <i class="fa fa-refresh fs-4 mb-2 d-block"></i>
+            <strong class="d-block small">Easy Returns</strong>
+            <span class="small">Hassle-free exchanges</span>
+          </div>
+        </div>
+        <div class="col">
+          <div class="trust-item p-3 rounded-3 h-100">
+            <i class="fa fa-lock fs-4 mb-2 d-block"></i>
+            <strong class="d-block small">Secure Payment</strong>
+            <span class="small">Safe checkout options</span>
+          </div>
+        </div>
+        <div class="col">
+          <div class="trust-item p-3 rounded-3 h-100">
+            <i class="fa fa-headphones fs-4 mb-2 d-block"></i>
+            <strong class="d-block small">24/7 Support</strong>
+            <span class="small">Sizing &amp; order help</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="py-5 reveal">
+    <div class="container text-center">
+      <h2>New Arrivals</h2>
+      <p class="mb-4">Our latest festive collection</p>
+      <div id="newArrivals" class="carousel slide carousel-fade new-arrivals rounded-4 overflow-hidden"
+        data-bs-ride="carousel" data-bs-interval="4000">
+        <div class="carousel-indicators">
+          <button type="button" data-bs-target="#newArrivals" data-bs-slide-to="0" class="active" aria-current="true"
+            aria-label="Slide 1"></button>
+          <button type="button" data-bs-target="#newArrivals" data-bs-slide-to="1" aria-label="Slide 2"></button>
+          <button type="button" data-bs-target="#newArrivals" data-bs-slide-to="2" aria-label="Slide 3"></button>
+          <button type="button" data-bs-target="#newArrivals" data-bs-slide-to="3" aria-label="Slide 4"></button>
+        </div>
+        <div class="carousel-inner">
+          <div class="carousel-item active">
+            <img src="images/gal3.jpg" class="d-block w-100" alt="Pink Embroidered Suit" loading="lazy" decoding="async">
+            <div class="carousel-caption">
+              <h5 class="mb-0">Pink Embroidered Suit</h5>
+            </div>
+          </div>
+          <div class="carousel-item">
+            <img src="images/gal4.jpg" class="d-block w-100" alt="Pastel Princess Gown" loading="lazy" decoding="async">
+            <div class="carousel-caption">
+              <h5 class="mb-0">Pastel Princess Gown</h5>
+            </div>
+          </div>
+          <div class="carousel-item">
+            <img src="images/gal5.jpg" class="d-block w-100" alt="Floral Summer Dress" loading="lazy" decoding="async">
+            <div class="carousel-caption">
+              <h5 class="mb-0">Floral Summer Dress</h5>
+            </div>
+          </div>
+          <div class="carousel-item">
+            <img src="images/anarkali1.jpg" class="d-block w-100" alt="Festive Anarkali" loading="lazy" decoding="async">
+            <div class="carousel-caption">
+              <h5 class="mb-0">Festive Anarkali</h5>
+            </div>
+          </div>
+        </div>
+        <button class="carousel-control-prev" type="button" data-bs-target="#newArrivals" data-bs-slide="prev">
+          <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+          <span class="visually-hidden">Previous</span>
+        </button>
+        <button class="carousel-control-next" type="button" data-bs-target="#newArrivals" data-bs-slide="next">
+          <span class="carousel-control-next-icon" aria-hidden="true"></span>
+          <span class="visually-hidden">Next</span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. Best Sellers -->
+  <section class="py-5 reveal" id="products">
+    <div class="container">
+      <h2 class="text-center">Our Best Sellers</h2>
+      <p class="text-center mb-4">Fresh styles, loved by our customers</p>
+      <div class="text-center mb-4">
+        <div class="btn-group" role="group" aria-label="Filter products">
+          <button type="button" class="btn btn-filter active" onclick="filterProducts('all', this)">All</button>
+          <button type="button" class="btn btn-filter" onclick="filterProducts('ethnic', this)">Ethnic Wear</button>
+          <button type="button" class="btn btn-filter" onclick="filterProducts('western', this)">Western Wear</button>
+        </div>
+      </div>
+
+      <div class="row row-cols-1 row-cols-sm-2 row-cols-lg-4 g-4">
+        <div class="col" id="suit" data-category="ethnic" data-name="Pink Embroidered Suit">
+          <div class="card product-card h-100 position-relative">
+            <span class="badge bg-danger product-tag">Sale</span>
+            <div class="img-wrap">
+              <img src="images/suit1.jpg" class="card-img-top" alt="Pink Embroidered Suit" loading="lazy" decoding="async">
+              <div class="img-overlay"><span>Click to view</span></div>
+            </div>
+            <div class="card-body d-flex flex-column">
+              <h5 class="card-title">Pink Embroidered Suit</h5>
+              <p class="card-text">Soft georgette with hand embroidery. <em>Sizes S-XL</em></p>
+              <p class="price mt-auto">&#8377;2,499</p>
+              <div class="d-flex gap-2">
+                <button type="button" class="btn btn-boutique flex-grow-1"
+                  onclick="addToCart('Pink Embroidered Suit', 2499, 'images/suit1.jpg')">Add to cart</button>
+                <button type="button" class="btn btn-outline-danger" title="Save to wishlist"
+                  onclick="toggleWishlist('Pink Embroidered Suit', this)"><i class="fa fa-heart-o"></i></button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="col" id="gown" data-category="western" data-name="Pastel Princess Gown">
+          <div class="card product-card h-100 position-relative">
+            <span class="badge bg-dark product-tag">New</span>
+            <div class="img-wrap">
+              <img src="images/gown1.jpg" class="card-img-top" alt="Pastel Princess Gown" loading="lazy" decoding="async">
+              <div class="img-overlay"><span>Click to view</span></div>
+            </div>
+            <div class="card-body d-flex flex-column">
+              <h5 class="card-title">Pastel Princess Gown</h5>
+              <p class="card-text">Flared net gown for parties and weddings. <em>Sizes S-L</em></p>
+              <p class="price mt-auto">&#8377;5,999</p>
+              <div class="d-flex gap-2">
+                <button type="button" class="btn btn-boutique flex-grow-1"
+                  onclick="addToCart('Pastel Princess Gown', 5999, 'images/gown1.jpg')">Add to cart</button>
+                <button type="button" class="btn btn-outline-danger" title="Save to wishlist"
+                  onclick="toggleWishlist('Pastel Princess Gown', this)"><i class="fa fa-heart-o"></i></button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="col" id="dress" data-category="western" data-name="Floral Summer Dress">
+          <div class="card product-card h-100 position-relative">
+            <span class="badge bg-danger product-tag">Sale</span>
+            <div class="img-wrap">
+              <img src="images/dress1.jpg" class="card-img-top" alt="Floral Summer Dress" loading="lazy" decoding="async">
+              <div class="img-overlay"><span>Click to view</span></div>
+            </div>
+            <div class="card-body d-flex flex-column">
+              <h5 class="card-title">Floral Summer Dress</h5>
+              <p class="card-text">Light cotton with a puff-sleeve fit. <em>Sizes XS-XL</em></p>
+              <p class="price mt-auto">&#8377;1,799</p>
+              <div class="d-flex gap-2">
+                <button type="button" class="btn btn-boutique flex-grow-1"
+                  onclick="addToCart('Floral Summer Dress', 1799, 'images/dress1.jpg')">Add to cart</button>
+                <button type="button" class="btn btn-outline-danger" title="Save to wishlist"
+                  onclick="toggleWishlist('Floral Summer Dress', this)"><i class="fa fa-heart-o"></i></button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="col" id="anarkali" data-category="ethnic" data-name="Festive Anarkali">
+          <div class="card product-card h-100 position-relative">
+            <span class="badge bg-dark product-tag">New</span>
+            <div class="img-wrap">
+              <img src="images/anarkali1.jpg" class="card-img-top" alt="Festive Anarkali" loading="lazy" decoding="async">
+              <div class="img-overlay"><span>Click to view</span></div>
+            </div>
+            <div class="card-body d-flex flex-column">
+              <h5 class="card-title">Festive Anarkali</h5>
+              <p class="card-text">Rich silk blend with a golden border. <em>Sizes S-XXL</em></p>
+              <p class="price mt-auto">&#8377;3,299</p>
+              <div class="d-flex gap-2">
+                <button type="button" class="btn btn-boutique flex-grow-1"
+                  onclick="addToCart('Festive Anarkali', 3299, 'images/anarkali1.jpg')">Add to cart</button>
+                <button type="button" class="btn btn-outline-danger" title="Save to wishlist"
+                  onclick="toggleWishlist('Festive Anarkali', this)"><i class="fa fa-heart-o"></i></button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <hr>
+
+  <section class="py-5 reveal">
+    <div class="container">
+      <h2 class="text-center">Why Choose Us</h2>
+      <p class="text-center mb-4">What makes Megha Boutique special</p>
+      <ul class="nav nav-tabs nav-fill why-tabs" id="whyTabs" role="tablist">
+        <li class="nav-item" role="presentation">
+          <button class="nav-link active" id="fabric-tab" data-bs-toggle="tab" data-bs-target="#fabric" type="button"
+            role="tab" aria-controls="fabric" aria-selected="true">Quality Fabric</button>
+        </li>
+        <li class="nav-item" role="presentation">
+          <button class="nav-link" id="stitch-tab" data-bs-toggle="tab" data-bs-target="#stitch" type="button"
+            role="tab" aria-controls="stitch" aria-selected="false">Careful Stitching</button>
+        </li>
+        <li class="nav-item" role="presentation">
+          <button class="nav-link" id="custom-tab" data-bs-toggle="tab" data-bs-target="#custom" type="button"
+            role="tab" aria-controls="custom" aria-selected="false">Custom Orders</button>
+        </li>
+        <li class="nav-item" role="presentation">
+          <button class="nav-link" id="delivery-tab" data-bs-toggle="tab" data-bs-target="#delivery" type="button"
+            role="tab" aria-controls="delivery" aria-selected="false">Free Delivery</button>
+        </li>
+      </ul>
+      <div class="tab-content">
+        <div class="tab-pane fade show active text-center p-4" id="fabric" role="tabpanel" aria-labelledby="fabric-tab"
+          tabindex="0">
+          <h3>Quality Fabric</h3>
+          <p>From soft georgette to light cotton and rich silk blends, every outfit is made with fabric chosen with
+            care.</p>
+        </div>
+        <div class="tab-pane fade text-center p-4" id="stitch" role="tabpanel" aria-labelledby="stitch-tab"
+          tabindex="0">
+          <h3>Careful Stitching</h3>
+          <p>We started with one sewing machine and a love for color. Our master tailor stitches every dress with
+            care.</p>
+        </div>
+        <div class="tab-pane fade text-center p-4" id="custom" role="tabpanel" aria-labelledby="custom-tab"
+          tabindex="0">
+          <h3>Custom Orders</h3>
+          <p>Want something made just for you? Send us a message from the Contact page and our team will help you.</p>
+        </div>
+        <div class="tab-pane fade text-center p-4" id="delivery" role="tabpanel" aria-labelledby="delivery-tab"
+          tabindex="0">
+          <h3>Free Delivery</h3>
+          <p>Enjoy free delivery on orders above &#8377;1999, plus a flat 20% off on your first order.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="py-5 reveal">
+    <div class="container">
+      <h2 class="text-center">Our Gallery</h2>
+      <p class="text-center mb-4">A peek at our latest collection</p>
+      <div class="row row-cols-2 row-cols-md-3 row-cols-lg-4 g-3">
+        <div class="col"><img src="images/gal1.jpg" class="img-fluid rounded gallery-img" alt="Boutique collection 1" loading="lazy" decoding="async"></div>
+        <div class="col"><img src="images/gal2.jpg" class="img-fluid rounded gallery-img" alt="Boutique collection 2" loading="lazy" decoding="async"></div>
+        <div class="col"><img src="images/gal3.jpg" class="img-fluid rounded gallery-img" alt="Boutique collection 3" loading="lazy" decoding="async"></div>
+        <div class="col"><img src="images/gal4.jpg" class="img-fluid rounded gallery-img" alt="Boutique collection 4" loading="lazy" decoding="async"></div>
+        <div class="col"><img src="images/gal5.jpg" class="img-fluid rounded gallery-img" alt="Boutique collection 5" loading="lazy" decoding="async"></div>
+        <div class="col"><img src="images/gal6.jpg" class="img-fluid rounded gallery-img" alt="Boutique collection 6" loading="lazy" decoding="async"></div>
+        <div class="col"><img src="images/gal7.jpg" class="img-fluid rounded gallery-img" alt="Boutique collection 7" loading="lazy" decoding="async"></div>
+        <div class="col"><img src="images/gal8.jpg" class="img-fluid rounded gallery-img" alt="Boutique collection 8" loading="lazy" decoding="async"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 8. Customer reviews slider -->
+  <section class="py-5 reviews reveal">
+    <div class="container">
+      <h2 class="text-center">Customer Reviews</h2>
+      <p class="text-center mb-4">What our happy customers say</p>
+      <div id="reviewsCarousel" class="carousel slide mx-auto" style="max-width: 640px;" data-bs-ride="carousel"
+        data-bs-interval="4500">
+        <div class="carousel-inner">
+          <div class="carousel-item active">
+            <div class="card review-card">
+              <div class="card-body text-center p-4">
+                <span class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
+                <p class="card-text mt-2">The suit fits perfectly and the embroidery looks even better in person.
+                  <b>Highly recommended!</b></p>
+                <cite>- Priya S.</cite>
+              </div>
+            </div>
+          </div>
+          <div class="carousel-item">
+            <div class="card review-card">
+              <div class="card-body text-center p-4">
+                <span class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
+                <p class="card-text mt-2">I wore the gown at my sister's wedding and got so many compliments. Delivery was
+                  quick too.</p>
+                <cite>- Anjali M.</cite>
+              </div>
+            </div>
+          </div>
+          <div class="carousel-item">
+            <div class="card review-card">
+              <div class="card-body text-center p-4">
+                <span class="stars">&#9733;&#9733;&#9733;&#9733;&#9734;</span>
+                <p class="card-text mt-2">Lovely fabric and great colours. The summer dress is my new favourite.</p>
+                <cite>- Neha R.</cite>
+              </div>
+            </div>
+          </div>
+        </div>
+        <button class="carousel-control-prev" type="button" data-bs-target="#reviewsCarousel" data-bs-slide="prev">
+          <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+          <span class="visually-hidden">Previous</span>
+        </button>
+        <button class="carousel-control-next" type="button" data-bs-target="#reviewsCarousel" data-bs-slide="next">
+          <span class="carousel-control-next-icon" aria-hidden="true"></span>
+          <span class="visually-hidden">Next</span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <section class="py-5 reveal">
+    <div class="container">
+      <h2 class="text-center">Subscribe to our Newsletter</h2>
+      <p class="text-center mb-4">Get new arrivals and offers in your inbox</p>
+      <form class="news-box" action="#" method="post" onsubmit="return thankYou(event)">
+        <input class="form-control mb-3" type="text" name="name" placeholder="Your name" aria-label="Your name" required>
+        <input class="form-control mb-3" type="email" name="email" placeholder="Email address" aria-label="Email address" required>
+        <div class="form-check mb-3">
+          <input class="form-check-input" type="checkbox" id="newsCheck" name="subscribe" checked>
+          <label class="form-check-label" for="newsCheck">Send me new arrivals and offers</label>
+        </div>
+        <button class="btn btn-boutique w-100" type="submit">Subscribe</button>
+        <div id="newsAlert" class="alert alert-success mt-3 mb-0 d-none" role="alert">
+          Thank you for subscribing!
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <!-- 9. Instagram-style photo strip just above the footer -->
+  <section class="py-4 insta-strip reveal">
+    <div class="container">
+      <div class="d-flex justify-content-between align-items-center mb-3">
+        <h3 class="h5 mb-0"><i class="fa fa-instagram me-1"></i> @meghaboutique</h3>
+        <a href="#" class="small text-decoration-none">Follow on Instagram &rarr;</a>
+      </div>
+      <div class="row row-cols-3 row-cols-md-6 g-2">
+        <div class="col"><img src="images/gal1.jpg" class="img-fluid rounded insta-thumb" alt="Instagram post 1" loading="lazy" decoding="async"></div>
+        <div class="col"><img src="images/gal2.jpg" class="img-fluid rounded insta-thumb" alt="Instagram post 2" loading="lazy" decoding="async"></div>
+        <div class="col"><img src="images/gal6.jpg" class="img-fluid rounded insta-thumb" alt="Instagram post 3" loading="lazy" decoding="async"></div>
+        <div class="col"><img src="images/gal7.jpg" class="img-fluid rounded insta-thumb" alt="Instagram post 4" loading="lazy" decoding="async"></div>
+        <div class="col"><img src="images/gal8.jpg" class="img-fluid rounded insta-thumb" alt="Instagram post 5" loading="lazy" decoding="async"></div>
+        <div class="col"><img src="images/anarkali1.jpg" class="img-fluid rounded insta-thumb" alt="Instagram post 6" loading="lazy" decoding="async"></div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="row g-4">
+        <div class="col-6 col-md-3">
+          <img src="favicon.ico" alt="Megha Boutique" width="52" height="52" class="footer-logo-img mb-2">
+          <p>Dresses made with love for every occasion.</p>
+        </div>
+        <div class="col-6 col-md-3">
+          <h5>Quick Links</h5>
+          <ul class="list-unstyled">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="contact.html">Contact</a></li>
+          </ul>
+        </div>
+        <div class="col-12 col-md-3">
+          <h5>Newsletter</h5>
+          <form class="input-group" action="#">
+            <input type="email" class="form-control" name="email" placeholder="Your email" aria-label="Your email"
+              required>
+            <button class="btn btn-pink" type="submit">Join</button>
+          </form>
+        </div>
+        <div class="col-12 col-md-3">
+          <h5>Follow Us</h5>
+          <div class="d-flex gap-2">
+            <a class="icon-btn" href="#" title="Instagram"><i class="fa fa-instagram"></i></a>
+            <a class="icon-btn" href="https://wa.me/91XXXXX XXXXX" title="WhatsApp"><i class="fa fa-whatsapp"></i></a>
+            <a class="icon-btn" href="mailto:sccca@sarvajanikuniversity.ac.in" title="Email"><i class="fa fa-envelope"></i></a>
+            <a class="icon-btn" href="tel:+91XXXXX XXXXX" title="Call"><i class="fa fa-phone"></i></a>
+          </div>
+        </div>
+      </div>
+      <hr>
+      <p class="text-center small mb-0"><span class="heart">&hearts;</span> &copy; 2026 Megha Boutique. All rights
+        reserved.</p>
+    </div>
+  </footer>
+
+  <!-- 3. Mini cart offcanvas sliding from right -->
+  <div class="offcanvas offcanvas-end" tabindex="-1" id="miniCart" aria-labelledby="miniCartLabel">
+    <div class="offcanvas-header">
+      <h5 class="offcanvas-title" id="miniCartLabel">Your Cart</h5>
+      <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+    </div>
+    <div class="offcanvas-body d-flex flex-column">
+      <div id="miniCartItems" class="flex-grow-1"></div>
+      <div class="border-top pt-3 mt-3">
+        <div class="d-flex justify-content-between fw-bold mb-3">
+          <span>Subtotal</span>
+          <span id="miniCartTotal">&#8377;0</span>
+        </div>
+        <a href="contact.html" class="btn btn-boutique w-100">Proceed to Order</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- 7. First-visit offer popup -->
+  <div class="modal fade" id="offerPopup" tabindex="-1" aria-labelledby="offerPopupLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content rounded-4 border-0 p-3 text-center">
+        <div class="modal-header border-0 pb-0">
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body pt-0">
+          <span class="badge bg-danger mb-2">Welcome Offer</span>
+          <h3 id="offerPopupLabel">Get 20% off</h3>
+          <p class="text-muted">Enjoy a flat 20% off on your first order plus free delivery above &#8377;1999.</p>
+          <a href="#products" class="btn btn-boutique px-4" data-bs-dismiss="modal">Shop Now</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="social-bar">
+    <a href="#" class="soc-insta" title="Instagram"><i class="fa fa-instagram"></i></a>
+    <a href="https://wa.me/91XXXXX XXXXX" class="soc-whatsapp" title="WhatsApp"><i class="fa fa-whatsapp"></i></a>
+    <a href="mailto:sccca@sarvajanikuniversity.ac.in" class="soc-mail" title="Email"><i class="fa fa-envelope"></i></a>
+    <a href="tel:+91XXXXX XXXXX" class="soc-call" title="Call"><i class="fa fa-phone"></i></a>
+  </div>
+
+  <button type="button" id="topBtn" title="Go to top" aria-label="Go to top"><i class="fa fa-chevron-up"></i></button>
+
+  <div class="modal fade" id="lightbox" tabindex="-1" aria-label="Photo viewer" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+      <div class="modal-content bg-transparent border-0">
+        <button type="button" class="btn-close btn-close-white ms-auto mb-2" data-bs-dismiss="modal"
+          aria-label="Close"></button>
+        <div class="d-flex align-items-center justify-content-center">
+          <button type="button" class="btn lb-arrow" id="lbPrev" aria-label="Previous">&#10094;</button>
+          <div class="text-center flex-grow-1">
+            <img id="lbImg" src="" alt="" class="img-fluid rounded-4">
+            <p id="lbCaption" class="text-white mt-2 mb-0"></p>
+          </div>
+          <button type="button" class="btn lb-arrow" id="lbNext" aria-label="Next">&#10095;</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js"
+    integrity="sha384-WyOxWvTyr1QaMPfiPJSv76iReVthorl5uWlFtZPyK0IEB0hGzo9y5Bp9mYanr8Bu"
+    crossorigin="anonymous"></script>
+  <script>
+    /* Preloader dismissal */
+    window.addEventListener("load", function () {
+      var loader = document.getElementById("boutiqueLoader");
+      if (loader) {
+        loader.classList.add("loader-hidden");
+        setTimeout(function () { loader.remove(); }, 550);
+      }
+    });
+
+    /* Scroll reveal animations */
+    document.addEventListener("DOMContentLoaded", function () {
+      var reveals = document.querySelectorAll(".reveal");
+      if ("IntersectionObserver" in window) {
+        var observer = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("is-visible");
+              observer.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.12 });
+        reveals.forEach(function (el) { observer.observe(el); });
+      } else {
+        reveals.forEach(function (el) { el.classList.add("is-visible"); });
+      }
+    });
+
+    /* Cart & Wishlist logic */
+    var CART_KEY = "megha_cart_v1";
+    var WISH_KEY = "megha_wish_v1";
+    var POPUP_KEY = "megha_seen_offer_v1";
+
+    function setBadge(name, count) {
+      document.querySelectorAll('[data-count="' + name + '"]').forEach(function (el) {
+        el.textContent = count;
+        el.classList.toggle("d-none", count === 0);
+      });
+    }
+    function getCart() {
+      try { return JSON.parse(localStorage.getItem(CART_KEY)) || []; } catch (e) { return []; }
+    }
+    function saveCart(items) {
+      localStorage.setItem(CART_KEY, JSON.stringify(items));
+      renderCart();
+    }
+    function addToCart(name, price, img) {
+      var cart = getCart();
+      var found = cart.find(function (item) { return item.name === name; });
+      if (found) {
+        found.qty += 1;
+      } else {
+        cart.push({ name: name, price: price, img: img, qty: 1 });
+      }
+      saveCart(cart);
+      bootstrap.Offcanvas.getOrCreateInstance(document.getElementById("miniCart")).show();
+    }
+    function removeFromCart(index) {
+      var cart = getCart();
+      cart.splice(index, 1);
+      saveCart(cart);
+    }
+    function renderCart() {
+      var cart = getCart();
+      var totalQty = 0;
+      var subtotal = 0;
+      var container = document.getElementById("miniCartItems");
+      if (!cart.length) {
+        container.innerHTML = '<p class="text-muted text-center mt-4">Your cart is empty.</p>';
+      } else {
+        container.innerHTML = cart.map(function (item, idx) {
+          totalQty += item.qty;
+          subtotal += item.price * item.qty;
+          return '<div class="d-flex align-items-center gap-2 border-bottom pb-2 mb-2">' +
+            '<img src="' + item.img + '" alt="' + item.name + '" class="rounded" style="width:52px;height:64px;object-fit:cover;">' +
+            '<div class="flex-grow-1">' +
+            '<div class="small fw-semibold">' + item.name + '</div>' +
+            '<div class="small text-muted">&#8377;' + item.price.toLocaleString("en-IN") + ' &times; ' + item.qty + '</div>' +
+            '</div>' +
+            '<button type="button" class="btn btn-sm btn-outline-secondary" onclick="removeFromCart(' + idx + ')">&times;</button>' +
+            '</div>';
+        }).join("");
+      }
+      setBadge("cart", totalQty);
+      document.getElementById("miniCartTotal").textContent = "₹" + subtotal.toLocaleString("en-IN");
+    }
+
+    function getWish() {
+      try { return JSON.parse(localStorage.getItem(WISH_KEY)) || []; } catch (e) { return []; }
+    }
+    function toggleWishlist(name, btn) {
+      var wish = getWish();
+      var idx = wish.indexOf(name);
+      var icon = btn.querySelector("i");
+      if (idx === -1) {
+        wish.push(name);
+        if (icon) { icon.className = "fa fa-heart"; }
+      } else {
+        wish.splice(idx, 1);
+        if (icon) { icon.className = "fa fa-heart-o"; }
+      }
+      localStorage.setItem(WISH_KEY, JSON.stringify(wish));
+      setBadge("wishlist", wish.length);
+    }
+
+    function filterProducts(cat, btn) {
+      document.querySelectorAll(".btn-filter").forEach(function (b) { b.classList.remove("active"); });
+      btn.classList.add("active");
+      document.querySelectorAll("#products [data-category]").forEach(function (col) {
+        col.style.display = (cat === "all" || col.dataset.category === cat) ? "" : "none";
+      });
+    }
+
+    function thankYou(e) {
+      e.preventDefault();
+      document.getElementById("newsAlert").classList.remove("d-none");
+      e.target.reset();
+      return false;
+    }
+
+    renderCart();
+    setBadge("wishlist", getWish().length);
+  </script>
+</body>
+</html>

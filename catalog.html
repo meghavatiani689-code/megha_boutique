@@ -1,0 +1,569 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Catalog - Megha Boutique</title>
+  <link rel="shortcut icon" href="favicon.ico">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <nav id="mainNav" class="navbar navbar-expand-lg bg-white sticky-top">
+    <div class="container-fluid px-lg-5">
+      <a class="navbar-brand d-flex align-items-center" href="index.html" aria-label="Megha Boutique">
+        <img src="favicon.ico" alt="Megha Boutique Logo" width="48" height="48" class="brand-logo-img">
+      </a>
+
+      <div class="d-flex align-items-center gap-3 ms-auto me-2 order-lg-last">
+        <a class="nav-icon position-relative" href="wishlist.html" aria-label="Wishlist">
+          <i class="fa fa-heart-o"></i><span class="badge rounded-pill nav-badge d-none" data-count="wishlist">0</span>
+        </a>
+        <a class="nav-icon position-relative" href="cart.html" aria-label="Cart">
+          <i class="fa fa-shopping-bag"></i><span class="badge rounded-pill nav-badge d-none" data-count="cart">0</span>
+        </a>
+      </div>
+
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarTogglerDemo01"
+        aria-controls="navbarTogglerDemo01" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <div class="collapse navbar-collapse" id="navbarTogglerDemo01">
+        <ul class="navbar-nav mx-auto mb-2 mb-lg-0">
+          <li class="nav-item">
+            <a class="nav-link" href="index.html">Home</a>
+          </li>
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle active" aria-current="page" href="#" role="button"
+              data-bs-toggle="dropdown" aria-expanded="false">Catalog</a>
+            <ul class="dropdown-menu">
+              <li><a class="dropdown-item" href="catalog.html">All dresses</a></li>
+              <li><a class="dropdown-item" href="catalog.html?category=suit">Suits</a></li>
+              <li><a class="dropdown-item" href="catalog.html?category=gown">Gowns</a></li>
+              <li><a class="dropdown-item" href="catalog.html?category=dress">Summer Dresses</a></li>
+              <li><a class="dropdown-item" href="catalog.html?category=anarkali">Anarkali</a></li>
+              <li><hr class="dropdown-divider"></li>
+              <li><a class="dropdown-item" href="catalog.html?category=jewellery">Jewellery</a></li>
+              <li><a class="dropdown-item" href="catalog.html?category=footwear">Heels &amp; Juttis</a></li>
+            </ul>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="collection.html">Collection</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="about.html">About</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="contact.html">Contact</a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <nav aria-label="breadcrumb" class="breadcrumb-bar">
+    <div class="container">
+      <ol class="breadcrumb mb-0">
+        <li class="breadcrumb-item"><a href="index.html">Home</a></li>
+        <li class="breadcrumb-item active" aria-current="page">Catalog</li>
+      </ol>
+    </div>
+  </nav>
+
+  <header class="catalog-head py-4">
+    <div class="container">
+      <h1 class="catalog-title mb-1">Our Catalog</h1>
+      <p class="mb-0" id="resultCount">Loading items...</p>
+    </div>
+  </header>
+
+  <main class="py-4">
+    <div class="container">
+
+      <div class="row g-2 align-items-center mb-4">
+        <div class="col-12 col-md-5">
+          <div class="input-group">
+            <span class="input-group-text bg-white"><i class="fa fa-search"></i></span>
+            <input type="search" class="form-control" id="searchBox" placeholder="Search dresses, jewellery, heels &amp; juttis" aria-label="Search products">
+          </div>
+        </div>
+        <div class="col-7 col-md-4 ms-md-auto">
+          <select class="form-select" id="sortSelect" aria-label="Sort products">
+            <option value="featured">Sort: Featured</option>
+            <option value="new">Newest first</option>
+            <option value="low">Price: low to high</option>
+            <option value="high">Price: high to low</option>
+            <option value="az">Name: A to Z</option>
+          </select>
+        </div>
+        <div class="col-5 col-md-auto d-lg-none">
+          <button class="btn btn-filter w-100" type="button" data-bs-toggle="offcanvas" data-bs-target="#filterPanel" aria-controls="filterPanel">
+            <i class="fa fa-sliders"></i> Filters
+          </button>
+        </div>
+      </div>
+
+      <div class="row g-4">
+
+        <div class="col-lg-3">
+          <div class="offcanvas-lg offcanvas-start" tabindex="-1" id="filterPanel" aria-labelledby="filterTitle">
+            <div class="offcanvas-header">
+              <h5 class="offcanvas-title" id="filterTitle">Filters</h5>
+              <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#filterPanel" aria-label="Close"></button>
+            </div>
+            <div class="offcanvas-body">
+              <form id="filterForm" class="filter-box w-100">
+
+                <h6>Category</h6>
+                <div class="form-check"><input class="form-check-input" type="checkbox" name="category" value="suit" id="cat-suit"><label class="form-check-label" for="cat-suit">Suits</label></div>
+                <div class="form-check"><input class="form-check-input" type="checkbox" name="category" value="gown" id="cat-gown"><label class="form-check-label" for="cat-gown">Gowns</label></div>
+                <div class="form-check"><input class="form-check-input" type="checkbox" name="category" value="dress" id="cat-dress"><label class="form-check-label" for="cat-dress">Summer Dresses</label></div>
+                <div class="form-check"><input class="form-check-input" type="checkbox" name="category" value="anarkali" id="cat-anarkali"><label class="form-check-label" for="cat-anarkali">Anarkali</label></div>
+                <div class="form-check"><input class="form-check-input" type="checkbox" name="category" value="jewellery" id="cat-jewellery"><label class="form-check-label" for="cat-jewellery">Jewellery</label></div>
+                <div class="form-check"><input class="form-check-input" type="checkbox" name="category" value="footwear" id="cat-footwear"><label class="form-check-label" for="cat-footwear">Heels &amp; Juttis</label></div>
+
+                <h6>Style</h6>
+                <div class="form-check"><input class="form-check-input" type="checkbox" name="type" value="ethnic" id="type-ethnic"><label class="form-check-label" for="type-ethnic">Ethnic wear</label></div>
+                <div class="form-check"><input class="form-check-input" type="checkbox" name="type" value="western" id="type-western"><label class="form-check-label" for="type-western">Western wear</label></div>
+
+                <h6>Collection</h6>
+                <div class="form-check"><input class="form-check-input" type="checkbox" name="collection" value="festive" id="col-festive"><label class="form-check-label" for="col-festive">Festive</label></div>
+                <div class="form-check"><input class="form-check-input" type="checkbox" name="collection" value="summer" id="col-summer"><label class="form-check-label" for="col-summer">Summer</label></div>
+                <div class="form-check"><input class="form-check-input" type="checkbox" name="collection" value="wedding" id="col-wedding"><label class="form-check-label" for="col-wedding">Wedding</label></div>
+                <div class="form-check"><input class="form-check-input" type="checkbox" name="collection" value="party" id="col-party"><label class="form-check-label" for="col-party">Party</label></div>
+
+                <h6>Price</h6>
+                <div class="form-check"><input class="form-check-input" type="radio" name="price" value="any" id="price-any" checked><label class="form-check-label" for="price-any">Any price</label></div>
+                <div class="form-check"><input class="form-check-input" type="radio" name="price" value="0-2000" id="price-1"><label class="form-check-label" for="price-1">Under &#8377;2,000</label></div>
+                <div class="form-check"><input class="form-check-input" type="radio" name="price" value="2000-3500" id="price-2"><label class="form-check-label" for="price-2">&#8377;2,000 - &#8377;3,500</label></div>
+                <div class="form-check"><input class="form-check-input" type="radio" name="price" value="3500-5000" id="price-3"><label class="form-check-label" for="price-3">&#8377;3,500 - &#8377;5,000</label></div>
+                <div class="form-check"><input class="form-check-input" type="radio" name="price" value="5000-99999" id="price-4"><label class="form-check-label" for="price-4">Above &#8377;5,000</label></div>
+
+                <h6>Size</h6>
+                <div class="d-flex flex-wrap gap-2">
+                  <input type="checkbox" class="btn-check" name="size" value="XS" id="size-XS"><label class="btn btn-sm btn-filter" for="size-XS">XS</label>
+                  <input type="checkbox" class="btn-check" name="size" value="S" id="size-S"><label class="btn btn-sm btn-filter" for="size-S">S</label>
+                  <input type="checkbox" class="btn-check" name="size" value="M" id="size-M"><label class="btn btn-sm btn-filter" for="size-M">M</label>
+                  <input type="checkbox" class="btn-check" name="size" value="L" id="size-L"><label class="btn btn-sm btn-filter" for="size-L">L</label>
+                  <input type="checkbox" class="btn-check" name="size" value="XL" id="size-XL"><label class="btn btn-sm btn-filter" for="size-XL">XL</label>
+                  <input type="checkbox" class="btn-check" name="size" value="XXL" id="size-XXL"><label class="btn btn-sm btn-filter" for="size-XXL">XXL</label>
+                </div>
+
+                <div class="form-check form-switch mt-4">
+                  <input class="form-check-input" type="checkbox" role="switch" id="saleOnly">
+                  <label class="form-check-label" for="saleOnly">Sale items only</label>
+                </div>
+
+                <button type="button" class="btn btn-pink w-100 mt-4" id="clearFilters">Clear filters</button>
+              </form>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-lg-9">
+          <div class="row row-cols-2 row-cols-md-3 g-3 g-md-4" id="productGrid"></div>
+
+          <div class="text-center py-5 d-none" id="emptyState">
+            <h3>No items match your filters</h3>
+            <p>Try removing a filter or searching for something else.</p>
+            <button type="button" class="btn btn-boutique" id="emptyClear">Clear filters</button>
+          </div>
+
+          <nav aria-label="Catalog pages" class="mt-5">
+            <ul class="pagination justify-content-center" id="pagination"></ul>
+          </nav>
+        </div>
+
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="row g-4">
+        <div class="col-6 col-md-3">
+          <img src="favicon.ico" alt="Megha Boutique" width="52" height="52" class="footer-logo-img mb-2">
+          <p>Dresses made with love for every occasion.</p>
+        </div>
+        <div class="col-6 col-md-3">
+          <h5>Quick Links</h5>
+          <ul class="list-unstyled">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="contact.html">Contact</a></li>
+          </ul>
+        </div>
+        <div class="col-12 col-md-3">
+          <h5>Newsletter</h5>
+          <form class="input-group" action="#">
+            <input type="email" class="form-control" name="email" placeholder="Your email" aria-label="Your email"
+              required>
+            <button class="btn btn-pink" type="submit">Join</button>
+          </form>
+        </div>
+        <div class="col-12 col-md-3">
+          <h5>Follow Us</h5>
+          <div class="d-flex gap-2">
+            <a class="icon-btn" href="#" title="Instagram"><i class="fa fa-instagram"></i></a>
+            <a class="icon-btn" href="https://wa.me/91XXXXX XXXXX" title="WhatsApp"><i class="fa fa-whatsapp"></i></a>
+            <a class="icon-btn" href="mailto:sccca@sarvajanikuniversity.ac.in" title="Email"><i class="fa fa-envelope"></i></a>
+            <a class="icon-btn" href="tel:+91XXXXX XXXXX" title="Call"><i class="fa fa-phone"></i></a>
+          </div>
+        </div>
+      </div>
+      <hr>
+      <p class="text-center small mb-0"><span class="heart">&hearts;</span> &copy; 2026 Megha Boutique. All rights
+        reserved.</p>
+    </div>
+  </footer>
+
+  <div class="social-bar d-none d-md-block">
+    <a href="#" class="soc-insta" title="Instagram"><i class="fa fa-instagram"></i></a>
+    <a href="https://wa.me/91XXXXX XXXXX" class="soc-whatsapp" title="WhatsApp"><i class="fa fa-whatsapp"></i></a>
+    <a href="mailto:sccca@sarvajanikuniversity.ac.in" class="soc-mail" title="Email"><i class="fa fa-envelope"></i></a>
+    <a href="tel:+91XXXXX XXXXX" class="soc-call" title="Call"><i class="fa fa-phone"></i></a>
+  </div>
+
+  <button type="button" id="topBtn" title="Go to top" aria-label="Go to top"><i class="fa fa-chevron-up"></i></button>
+
+  <div class="modal fade" id="sizeModal" tabindex="-1" aria-labelledby="sizeModalTitle" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-sm">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title" id="sizeModalTitle">Choose a size</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+          <p class="fw-semibold mb-2" id="sizeModalName"></p>
+          <div class="d-flex flex-wrap gap-2" id="sizeOptions"></div>
+          <p class="text-danger small mt-2 mb-0 d-none" id="sizeError">Please choose a size.</p>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-boutique w-100" id="sizeConfirm">Add to cart</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast-container position-fixed bottom-0 end-0 p-3" style="z-index: 1100;">
+    <div id="shopToast" class="toast align-items-center text-bg-dark border-0" role="status" aria-live="polite" aria-atomic="true">
+      <div class="d-flex">
+        <div class="toast-body" id="toastMsg"></div>
+        <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" aria-label="Close"></button>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js" crossorigin="anonymous"></script>
+  <script src="products.js"></script>
+  <script src="shop.js"></script>
+  <script>
+    (function () {
+      var PER_PAGE = 8;
+      var CATEGORY_NAMES = {
+        suit: "Suit",
+        gown: "Gown",
+        dress: "Summer dress",
+        anarkali: "Anarkali",
+        jewellery: "Jewellery",
+        footwear: "Heels & Juttis"
+      };
+      var PLACEHOLDER = "data:image/svg+xml," + encodeURIComponent(
+        '<svg xmlns="http://www.w3.org/2000/svg" width="400" height="500"><rect width="100%" height="100%" fill="#f2bcbc"/><text x="50%" y="50%" fill="#2b2323" font-family="Arial" font-size="20" text-anchor="middle">Image coming soon</text></svg>'
+      );
+
+      var allProducts = typeof PRODUCTS !== "undefined" && Array.isArray(PRODUCTS) ? PRODUCTS.slice() : [];
+      var currentPage = 1;
+      var filtered = [];
+      var quickId = null;
+
+      var filterForm = document.getElementById("filterForm");
+      var searchBox = document.getElementById("searchBox");
+      var sortSelect = document.getElementById("sortSelect");
+      var grid = document.getElementById("productGrid");
+      var emptyState = document.getElementById("emptyState");
+      var pagination = document.getElementById("pagination");
+      var resultCount = document.getElementById("resultCount");
+      var titleEl = document.querySelector(".catalog-title");
+
+      var sizeModal = typeof bootstrap !== "undefined" ? new bootstrap.Modal(document.getElementById("sizeModal")) : null;
+      var shopToast = typeof bootstrap !== "undefined" ? new bootstrap.Toast(document.getElementById("shopToast"), { delay: 2500 }) : null;
+
+      function formatRupees(amount) {
+        if (typeof window.formatPrice === "function") return window.formatPrice(amount);
+        return "\u20B9" + Number(amount || 0).toLocaleString("en-IN");
+      }
+
+      function readWishlist() {
+        return typeof window.getWishlist === "function" ? window.getWishlist() : [];
+      }
+
+      function showToast(message) {
+        document.getElementById("toastMsg").textContent = message;
+        if (shopToast) shopToast.show();
+      }
+
+      function escapeAttr(str) {
+        return String(str == null ? "" : str)
+          .replace(/&/g, "&amp;")
+          .replace(/"/g, "&quot;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;");
+      }
+
+      function checkedValues(name) {
+        return Array.from(document.querySelectorAll('input[name="' + name + '"]:checked')).map(function (input) {
+          return input.value;
+        });
+      }
+
+      function applyFilters() {
+        var categories = checkedValues("category");
+        var types = checkedValues("type");
+        var collections = checkedValues("collection");
+        var sizes = checkedValues("size");
+        var priceInput = document.querySelector('input[name="price"]:checked');
+        var priceRange = priceInput ? priceInput.value : "any";
+        var saleOnly = document.getElementById("saleOnly").checked;
+        var query = searchBox.value.trim().toLowerCase();
+
+        var minPrice = 0;
+        var maxPrice = Infinity;
+        if (priceRange !== "any") {
+          var parts = priceRange.split("-");
+          minPrice = Number(parts[0]) || 0;
+          maxPrice = Number(parts[1]);
+          if (Number.isNaN(maxPrice)) maxPrice = Infinity;
+        }
+
+        filtered = allProducts
+          .map(function (item, index) { return { item: item, index: index }; })
+          .filter(function (entry) {
+            var p = entry.item;
+            var pSizes = Array.isArray(p.sizes) ? p.sizes : [];
+            var searchable = [p.name, p.fabric, p.desc, p.category].filter(Boolean).join(" ").toLowerCase();
+
+            if (categories.length && categories.indexOf(p.category) === -1) return false;
+            if (types.length && types.indexOf(p.type) === -1) return false;
+            if (collections.length && collections.indexOf(p.collection) === -1) return false;
+            if (sizes.length && !sizes.some(function (s) { return pSizes.indexOf(s) !== -1; })) return false;
+            if (p.price < minPrice || p.price > maxPrice) return false;
+            if (saleOnly && !p.oldPrice) return false;
+            if (query && searchable.indexOf(query) === -1) return false;
+            return true;
+          });
+
+        var sortBy = sortSelect.value;
+        if (sortBy === "featured") {
+          filtered.sort(function (a, b) { return a.index - b.index; });
+        } else if (sortBy === "low") {
+          filtered.sort(function (a, b) { return a.item.price - b.item.price || a.index - b.index; });
+        } else if (sortBy === "high") {
+          filtered.sort(function (a, b) { return b.item.price - a.item.price || a.index - b.index; });
+        } else if (sortBy === "az") {
+          filtered.sort(function (a, b) { return String(a.item.name).localeCompare(String(b.item.name)); });
+        } else if (sortBy === "new") {
+          filtered.sort(function (a, b) {
+            return ((b.item.badge === "New" ? 1 : 0) - (a.item.badge === "New" ? 1 : 0)) || (a.index - b.index);
+          });
+        }
+
+        filtered = filtered.map(function (entry) { return entry.item; });
+        currentPage = 1;
+        render();
+      }
+
+      function cardHtml(p) {
+        var wished = readWishlist().some(function (w) { return String(w) === String(p.id); });
+        var badge = p.badge
+          ? '<span class="badge product-badge ' + (p.badge === "Sale" ? "bg-sale" : "bg-new") + '">' + escapeAttr(p.badge) + "</span>"
+          : "";
+        var oldPrice = p.oldPrice ? '<span class="old-price">' + formatRupees(p.oldPrice) + "</span>" : "";
+        var catLabel = CATEGORY_NAMES[p.category] || p.category || "";
+        var metaText = [catLabel, p.fabric].filter(Boolean).join(" &middot; ");
+        var imgSrc = p.image ? "images/" + encodeURIComponent(p.image) : PLACEHOLDER;
+
+        return (
+          '<div class="col">' +
+            '<div class="card h-100 product-card">' +
+              '<div class="img-wrap position-relative">' +
+                '<a href="products.html?id=' + encodeURIComponent(p.id) + '">' +
+                  '<img src="' + imgSrc + '" class="card-img-top fallback-img" alt="' + escapeAttr(p.name) + '" loading="lazy">' +
+                "</a>" +
+                badge +
+                '<button type="button" class="wish-btn' + (wished ? " active" : "") + '" data-id="' + escapeAttr(p.id) + '" aria-label="Add ' + escapeAttr(p.name) + ' to wishlist">' +
+                  '<i class="fa ' + (wished ? "fa-heart" : "fa-heart-o") + '"></i>' +
+                "</button>" +
+              "</div>" +
+              '<div class="card-body d-flex flex-column">' +
+                '<p class="product-cat mb-1">' + metaText + "</p>" +
+                '<h5 class="card-title"><a href="products.html?id=' + encodeURIComponent(p.id) + '">' + escapeAttr(p.name) + "</a></h5>" +
+                '<p class="price mt-auto mb-2">' + formatRupees(p.price) + oldPrice + "</p>" +
+                '<button type="button" class="btn btn-boutique add-btn" data-id="' + escapeAttr(p.id) + '">Add to cart</button>' +
+              "</div>" +
+            "</div>" +
+          "</div>"
+        );
+      }
+
+      function render() {
+        var total = filtered.length;
+        var totalPages = Math.max(1, Math.ceil(total / PER_PAGE));
+        if (currentPage > totalPages) currentPage = totalPages;
+
+        var start = (currentPage - 1) * PER_PAGE;
+        var pageItems = filtered.slice(start, start + PER_PAGE);
+
+        grid.innerHTML = pageItems.map(cardHtml).join("");
+        grid.querySelectorAll("img.fallback-img").forEach(function (img) {
+          img.addEventListener("error", function () {
+            if (img.src !== PLACEHOLDER) {
+              img.src = PLACEHOLDER;
+            }
+          }, { once: true });
+        });
+
+        emptyState.classList.toggle("d-none", total !== 0);
+
+        var activeCats = checkedValues("category");
+        if (titleEl) {
+          if (activeCats.length === 1 && activeCats[0] === "jewellery") titleEl.textContent = "Jewellery";
+          else if (activeCats.length === 1 && activeCats[0] === "footwear") titleEl.textContent = "Heels & Juttis";
+          else titleEl.textContent = "Our Catalog";
+        }
+
+        if (total === 0) {
+          resultCount.textContent = "No items found";
+        } else {
+          resultCount.textContent = "Showing " + (start + 1) + "-" + (start + pageItems.length) + " of " + total + " items";
+        }
+
+        renderPagination(totalPages);
+      }
+
+      function renderPagination(totalPages) {
+        if (totalPages <= 1) {
+          pagination.innerHTML = "";
+          return;
+        }
+
+        var html = '<li class="page-item' + (currentPage === 1 ? " disabled" : "") + '"><button type="button" class="page-link" data-page="' + (currentPage - 1) + '">Previous</button></li>';
+        for (var i = 1; i <= totalPages; i++) {
+          html += '<li class="page-item' + (i === currentPage ? " active" : "") + '"><button type="button" class="page-link" data-page="' + i + '">' + i + "</button></li>";
+        }
+        html += '<li class="page-item' + (currentPage === totalPages ? " disabled" : "") + '"><button type="button" class="page-link" data-page="' + (currentPage + 1) + '">Next</button></li>';
+        pagination.innerHTML = html;
+      }
+
+      function setChecked(name, value) {
+        if (!value) return;
+        value.split(",").forEach(function (v) {
+          var input = document.querySelector('input[name="' + name + '"][value="' + v.trim() + '"]');
+          if (input) input.checked = true;
+        });
+      }
+
+      function applyUrlParams() {
+        var params = new URLSearchParams(window.location.search);
+        setChecked("category", params.get("category"));
+        setChecked("type", params.get("type"));
+        setChecked("collection", params.get("collection"));
+        if (params.get("sale") === "1") document.getElementById("saleOnly").checked = true;
+        if (params.get("q")) searchBox.value = params.get("q");
+      }
+
+      function clearFilters() {
+        filterForm.reset();
+        searchBox.value = "";
+        sortSelect.value = "featured";
+        applyFilters();
+      }
+
+      function openQuickAdd(id) {
+        var p = allProducts.find(function (item) { return String(item.id) === String(id); });
+        if (!p || !sizeModal) return;
+        var sizes = Array.isArray(p.sizes) && p.sizes.length ? p.sizes : ["S", "M", "L", "XL"];
+        quickId = p.id;
+        document.getElementById("sizeModalName").textContent = p.name || "";
+        document.getElementById("sizeError").classList.add("d-none");
+        document.getElementById("sizeOptions").innerHTML = sizes.map(function (s, idx) {
+          var safeSize = escapeAttr(s);
+          var safeId = "quick-" + safeSize.replace(/[^a-zA-Z0-9_-]/g, "-");
+          var checkedAttr = sizes.length === 1 && idx === 0 ? " checked" : "";
+          return '<input type="radio" class="btn-check" name="quickSize" value="' + safeSize + '" id="' + safeId + '"' + checkedAttr + '>' +
+                 '<label class="btn btn-sm btn-filter" for="' + safeId + '">' + safeSize + "</label>";
+        }).join("");
+        sizeModal.show();
+      }
+
+      filterForm.addEventListener("change", applyFilters);
+      sortSelect.addEventListener("change", applyFilters);
+      searchBox.addEventListener("input", applyFilters);
+      document.getElementById("clearFilters").addEventListener("click", clearFilters);
+      document.getElementById("emptyClear").addEventListener("click", clearFilters);
+
+      grid.addEventListener("click", function (event) {
+        var wishBtn = event.target.closest(".wish-btn");
+        var addBtn = event.target.closest(".add-btn");
+
+        if (wishBtn) {
+          var id = wishBtn.dataset.id;
+          var parsedId = Number.isNaN(Number(id)) ? id : Number(id);
+          var added = typeof window.toggleWishlist === "function" ? window.toggleWishlist(parsedId) : false;
+          wishBtn.classList.toggle("active", Boolean(added));
+          wishBtn.querySelector("i").className = "fa " + (added ? "fa-heart" : "fa-heart-o");
+          showToast(added ? "Added to wishlist" : "Removed from wishlist");
+        }
+
+        if (addBtn) {
+          openQuickAdd(addBtn.dataset.id);
+        }
+      });
+
+      pagination.addEventListener("click", function (event) {
+        var btn = event.target.closest(".page-link");
+        if (!btn || btn.parentElement.classList.contains("disabled")) return;
+        currentPage = Number(btn.dataset.page);
+        render();
+        grid.scrollIntoView({ behavior: "smooth", block: "start" });
+      });
+
+      document.getElementById("sizeConfirm").addEventListener("click", function () {
+        var selected = document.querySelector('input[name="quickSize"]:checked');
+        if (!selected) {
+          document.getElementById("sizeError").classList.remove("d-none");
+          return;
+        }
+        if (typeof window.addToCart === "function") {
+          window.addToCart(quickId, selected.value, 1);
+        }
+        if (sizeModal) sizeModal.hide();
+        showToast("Added to cart (size " + selected.value + ")");
+      });
+
+      var topBtn = document.getElementById("topBtn");
+      var siteNav = document.getElementById("mainNav");
+      window.addEventListener("scroll", function () {
+        topBtn.style.display = window.scrollY > 200 ? "block" : "none";
+        if (window.scrollY > 100) {
+          siteNav.classList.add("shrink");
+        } else if (window.scrollY < 20) {
+          siteNav.classList.remove("shrink");
+        }
+      });
+      topBtn.addEventListener("click", function () {
+        window.scrollTo(0, 0);
+      });
+
+      applyUrlParams();
+      applyFilters();
+    })();
+  </script>
+</body>
+</html>
