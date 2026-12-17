@@ -1,0 +1,307 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Contact - Megha Boutique</title>
+  <link rel="shortcut icon" href="favicon.ico">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+   <nav id="mainNav" class="navbar navbar-expand-lg bg-white sticky-top">
+    <div class="container-fluid px-lg-5">
+      <a class="navbar-brand d-flex align-items-center" href="index.html" aria-label="Megha Boutique">
+        <img src="favicon.ico" alt="Megha Boutique Logo" width="48" height="48" class="brand-logo-img">
+      </a>
+
+      <div class="d-flex align-items-center gap-3 ms-auto me-2 order-lg-last">
+        <a class="nav-icon position-relative" href="wishlist.html" aria-label="Wishlist">
+          <i class="fa fa-heart-o"></i><span class="badge rounded-pill nav-badge d-none" data-count="wishlist">0</span>
+        </a>
+        <a class="nav-icon position-relative" href="cart.html" aria-label="Cart">
+          <i class="fa fa-shopping-bag"></i><span class="badge rounded-pill nav-badge d-none" data-count="cart">0</span>
+        </a>
+      </div>
+
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarTogglerDemo01"
+        aria-controls="navbarTogglerDemo01" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <div class="collapse navbar-collapse" id="navbarTogglerDemo01">
+        <ul class="navbar-nav mx-auto mb-2 mb-lg-0">
+          <li class="nav-item">
+            <a class="nav-link" href="index.html">Home</a>
+          </li>
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" aria-current="page" href="#" role="button"
+              data-bs-toggle="dropdown" aria-expanded="false">Catalog</a>
+            <ul class="dropdown-menu">
+              <li><a class="dropdown-item" href="catalog.html">All dresses</a></li>
+              <li><a class="dropdown-item" href="catalog.html?category=suit">Suits</a></li>
+              <li><a class="dropdown-item" href="catalog.html?category=gown">Gowns</a></li>
+              <li><a class="dropdown-item" href="catalog.html?category=dress">Summer Dresses</a></li>
+              <li><a class="dropdown-item" href="catalog.html?category=anarkali">Anarkali</a></li>
+              <li><hr class="dropdown-divider"></li>
+              <li><a class="dropdown-item" href="catalog.html?category=jewellery">Jewellery</a></li>
+              <li><a class="dropdown-item" href="catalog.html?category=footwear">Heels &amp; Juttis</a></li>
+            </ul>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="collection.html">Collection</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link " href="about.html">About</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link active" href="contact.html">Contact</a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+  <nav aria-label="breadcrumb" class="breadcrumb-bar">
+    <div class="container">
+      <ol class="breadcrumb mb-0">
+        <li class="breadcrumb-item"><a href="index.html">Home</a></li>
+        <li class="breadcrumb-item active" aria-current="page">Contact</li>
+      </ol>
+    </div>
+  </nav>
+
+  <section class="py-5">
+    <div class="container">
+      <div class="row g-5">
+        <div class="col-lg-6">
+          <h1 class="contact-title">Contact Us</h1>
+          <p class="contact-intro">Have a question about an outfit, a size or a custom order? Our team is happy to help you at every step.</p>
+          <div class="row row-cols-1 row-cols-sm-2 g-4 mt-2">
+            <div class="col">
+              <div class="d-flex align-items-center gap-2">
+                <span class="ico"><i class="fa fa-globe"></i></span>
+                <div><b class="d-block small">Website</b><span class="small">www.sccca.ac.in</span></div>
+              </div>
+            </div>
+            <div class="col">
+              <div class="d-flex align-items-center gap-2">
+                <span class="ico"><i class="fa fa-envelope"></i></span>
+                <div style="min-width: 0;">
+  <h6 class="mb-1">Email</h6>
+  <p class="mb-1 text-break">sccca@sarvajanikuniversity.ac.in</p>
+  
+</div>
+              </div>
+            </div>
+            <div class="col">
+              <div class="d-flex align-items-center gap-2">
+                <span class="ico"><i class="fa fa-phone"></i></span>
+                <div>
+                  <b class="d-block small">Phone</b>
+                  <span class="small">+91 XXXXX XXXXX</span>
+                  <button type="button" class="copy-btn" onclick="copyText(this, '+91XXXXXXXXXX')">Copy</button>
+                </div>
+              </div>
+            </div>
+            <div class="col">
+              <div class="d-flex align-items-center gap-2">
+                <span class="ico"><i class="fa fa-map-marker"></i></span>
+                <div><b class="d-block small">Location</b><span class="small">Surat,gujarat</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-lg-6">
+          <form class="contact-card needs-validation" id="contactForm" method="post" novalidate>
+            <h2>Get in touch</h2>
+            <div class="mb-3">
+              <label for="cName" class="form-label">Name</label>
+              <input type="text" class="form-control" id="cName" name="name" required>
+              <div class="invalid-feedback">Please enter your name.</div>
+            </div>
+            <div class="mb-3">
+              <label for="cEmail" class="form-label">Email</label>
+              <input type="email" class="form-control" id="cEmail" name="email" required>
+              <div class="invalid-feedback">Please enter a valid email address.</div>
+            </div>
+            <div class="mb-3">
+              <label for="cPhone" class="form-label">Phone number</label>
+              <input type="tel" class="form-control" id="cPhone" name="phone" pattern="[0-9]{10}">
+              <div class="invalid-feedback">Phone number must be 10 digits.</div>
+            </div>
+            <div class="mb-3">
+              <label for="cInterest" class="form-label">Interested in</label>
+              <input class="form-control" list="interestOptions" id="cInterest" name="types" placeholder="Type to search...">
+              <datalist id="interestOptions">
+                <option value="Suits">
+                <option value="Gowns">
+                <option value="Summer dresses">
+                <option value="Anarkali">
+                  <option value="Jewellery">
+                    <option value="Heels &amp; Juttis">
+              </datalist>
+            </div>
+            <div class="mb-3">
+              <label for="cMessage" class="form-label">Message</label>
+              <textarea class="form-control" id="cMessage" name="message" rows="4" required></textarea>
+              <div class="invalid-feedback">Please write a message.</div>
+            </div>
+            <button type="submit" class="btn btn-pink px-4" title="Send your message">Submit</button>
+            <div id="contactAlert" class="alert alert-success mt-3 mb-0 d-none" role="alert">
+              Thank you! We will get back to you soon.
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="py-5">
+    <div class="container faq">
+      <h2 class="text-center">Frequently Asked Questions</h2>
+      <p class="text-center mb-4">Quick answers to common questions</p>
+      <div class="accordion" id="faqAccordion">
+        <div class="accordion-item">
+          <h2 class="accordion-header">
+            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq1" aria-expanded="false" aria-controls="faq1">Do you offer free delivery?</button>
+          </h2>
+          <div id="faq1" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+            <div class="accordion-body">Yes, delivery is free on orders above &#8377;1999.</div>
+          </div>
+        </div>
+        <div class="accordion-item">
+          <h2 class="accordion-header">
+            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq2" aria-expanded="false" aria-controls="faq2">Is there any offer for new customers?</button>
+          </h2>
+          <div id="faq2" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+            <div class="accordion-body">Yes, you get a flat 20% off on your first order.</div>
+          </div>
+        </div>
+        <div class="accordion-item">
+          <h2 class="accordion-header">
+            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq3" aria-expanded="false" aria-controls="faq3">Can I get a custom-stitched outfit?</button>
+          </h2>
+          <div id="faq3" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+            <div class="accordion-body">Yes, send us a message using the form above and our team will help you with a custom order.</div>
+          </div>
+        </div>
+        <div class="accordion-item">
+          <h2 class="accordion-header">
+            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq4" aria-expanded="false" aria-controls="faq4">What are your shop timings?</button>
+          </h2>
+          <div id="faq4" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+            <div class="accordion-body">Mon - Sat: 10AM to 8PM, Sunday: 11AM to 6PM.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+ <footer class="site-footer">
+    <div class="container">
+      <div class="row g-4">
+        <div class="col-6 col-md-3">
+          <img src="favicon.ico" alt="Megha Boutique" width="52" height="52" class="footer-logo-img mb-2">
+          <p>Dresses made with love for every occasion.</p>
+        </div>
+        <div class="col-6 col-md-3">
+          <h5>Quick Links</h5>
+          <ul class="list-unstyled">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="contact.html">Contact</a></li>
+          </ul>
+        </div>
+        <div class="col-12 col-md-3">
+          <h5>Newsletter</h5>
+          <form class="input-group" action="#">
+            <input type="email" class="form-control" name="email" placeholder="Your email" aria-label="Your email"
+              required>
+            <button class="btn btn-pink" type="submit">Join</button>
+          </form>
+        </div>
+        <div class="col-12 col-md-3">
+          <h5>Follow Us</h5>
+          <div class="d-flex gap-2">
+            <a class="icon-btn" href="#" title="Instagram"><i class="fa fa-instagram"></i></a>
+            <a class="icon-btn" href="https://wa.me/91XXXXX XXXXX" title="WhatsApp"><i class="fa fa-whatsapp"></i></a>
+            <a class="icon-btn" href="mailto:sccca@sarvajanikuniversity.ac.in" title="Email"><i class="fa fa-envelope"></i></a>
+            <a class="icon-btn" href="tel:+91XXXXX XXXXX" title="Call"><i class="fa fa-phone"></i></a>
+          </div>
+        </div>
+      </div>
+      <hr>
+      <p class="text-center small mb-0"><span class="heart">&hearts;</span> &copy; 2026 Megha Boutique. All rights
+        reserved.</p>
+    </div>
+  </footer>
+  <div class="social-bar">
+    <a href="#" class="soc-insta" title="Instagram"><i class="fa fa-instagram"></i></a>
+    <a href="https://wa.me/91XXXXX XXXXX" class="soc-whatsapp" title="WhatsApp"><i class="fa fa-whatsapp"></i></a>
+    <a href="mailto:sccca@sarvajanikuniversity.ac.in" class="soc-mail" title="Email"><i class="fa fa-envelope"></i></a>
+    <a href="tel:+91XXXXX XXXXX" class="soc-call" title="Call"><i class="fa fa-phone"></i></a>
+  </div>
+
+  <button type="button" id="topBtn" title="Go to top" aria-label="Go to top"><i class="fa fa-chevron-up"></i></button>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js" integrity="sha384-WyOxWvTyr1QaMPfiPJSv76iReVthorl5uWlFtZPyK0IEB0hGzo9y5Bp9mYanr8Bu" crossorigin="anonymous"></script>
+  <script>
+    (() => {
+      'use strict'
+      const forms = document.querySelectorAll('.needs-validation')
+      Array.from(forms).forEach(form => {
+        form.addEventListener('submit', event => {
+          event.preventDefault()
+          if (!form.checkValidity()) {
+            event.stopPropagation()
+            form.classList.add('was-validated')
+            return
+          }
+          const box = document.getElementById('contactAlert')
+          box.classList.remove('d-none')
+          form.reset()
+          form.classList.remove('was-validated')
+          setTimeout(() => box.classList.add('d-none'), 4000)
+        }, false)
+      })
+    })()
+
+    function copyText(btn, text) {
+      function done() {
+        var old = btn.innerHTML;
+        btn.innerHTML = "Copied!";
+        setTimeout(function () { btn.innerHTML = old; }, 2000);
+      }
+      if (navigator.clipboard) {
+        navigator.clipboard.writeText(text).then(done);
+      } else {
+        var t = document.createElement("textarea");
+        t.value = text;
+        document.body.appendChild(t);
+        t.select();
+        document.execCommand("copy");
+        document.body.removeChild(t);
+        done();
+      }
+    }
+
+    var topBtn = document.getElementById("topBtn");
+    var siteNav = document.getElementById("mainNav");
+    window.addEventListener("scroll", function () {
+      topBtn.style.display = window.scrollY > 200 ? "block" : "none";
+      if (window.scrollY > 100) {
+        siteNav.classList.add("shrink");
+      } else if (window.scrollY < 20) {
+        siteNav.classList.remove("shrink");
+      }
+    });
+    topBtn.addEventListener("click", function () {
+      window.scrollTo(0, 0);
+    });
+  </script>
+</body>
+</html>

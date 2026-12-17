@@ -1,0 +1,744 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Product Details - Megha Boutique</title>
+  <link rel="shortcut icon" href="favicon.ico">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Poppins:wght@400;500;600&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .pd-thumb-active { border-color: #c0605f !important; border-width: 2px !important; }
+    .pd-spec-box { background: #fdf9f8; border: 1px solid #f0e1df; border-radius: 8px; padding: 10px 12px; }
+    .pd-dispatch-box { background: #fdf4f3; border: 1px solid #f2d5d3; border-radius: 10px; padding: 12px 14px; }
+    .pd-custom-box { background: #fff9f9; border: 1px solid #e7b9b7; border-radius: 10px; padding: 14px; }
+    #pdMainImg { transition: transform 0.5s ease; cursor: zoom-in; }
+    #pdMainImg.pd-zoom-detail { transform: scale(1.85); transform-origin: 50% 45%; cursor: zoom-out; }
+    @keyframes pdKenBurns {
+      0%   { transform: scale(1.0) translateY(0px); }
+      50%  { transform: scale(1.12) translateY(-10px); }
+      100% { transform: scale(1.0) translateY(0px); }
+    }
+    #pdMainImg.pd-motion-active { animation: pdKenBurns 5s ease-in-out infinite; cursor: default; }
+  </style>
+</head>
+<body>
+  <nav id="mainNav" class="navbar navbar-expand-lg bg-white sticky-top">
+    <div class="container-fluid px-lg-5">
+      <a class="navbar-brand d-flex align-items-center" href="index.html" aria-label="Megha Boutique">
+        <img src="favicon.ico" alt="Megha Boutique Logo" width="48" height="48" class="brand-logo-img">
+      </a>
+
+      <div class="d-flex align-items-center gap-3 ms-auto me-2 order-lg-last">
+        <a class="nav-icon position-relative" href="wishlist.html" aria-label="Wishlist">
+          <i class="fa fa-heart-o"></i><span class="badge rounded-pill nav-badge d-none" data-count="wishlist">0</span>
+        </a>
+        <a class="nav-icon position-relative" href="cart.html" aria-label="Cart">
+          <i class="fa fa-shopping-bag"></i><span class="badge rounded-pill nav-badge d-none" data-count="cart">0</span>
+        </a>
+      </div>
+
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarTogglerDemo01"
+        aria-controls="navbarTogglerDemo01" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <div class="collapse navbar-collapse" id="navbarTogglerDemo01">
+        <ul class="navbar-nav mx-auto mb-2 mb-lg-0">
+          <li class="nav-item">
+            <a class="nav-link" href="index.html">Home</a>
+          </li>
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle active" aria-current="page" href="#" role="button"
+              data-bs-toggle="dropdown" aria-expanded="false">Catalog</a>
+            <ul class="dropdown-menu">
+              <li><a class="dropdown-item" href="catalog.html">All dresses</a></li>
+              <li><a class="dropdown-item" href="catalog.html?category=suit">Suits</a></li>
+              <li><a class="dropdown-item" href="catalog.html?category=gown">Gowns</a></li>
+              <li><a class="dropdown-item" href="catalog.html?category=dress">Summer Dresses</a></li>
+              <li><a class="dropdown-item" href="catalog.html?category=anarkali">Anarkali</a></li>
+              <li><hr class="dropdown-divider"></li>
+              <li><a class="dropdown-item" href="catalog.html?category=jewellery">Jewellery</a></li>
+              <li><a class="dropdown-item" href="catalog.html?category=footwear">Heels &amp; Juttis</a></li>
+            </ul>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="collection.html">Collection</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="about.html">About</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="contact.html">Contact</a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <nav aria-label="breadcrumb" class="breadcrumb-bar">
+    <div class="container">
+      <ol class="breadcrumb mb-0">
+        <li class="breadcrumb-item"><a href="index.html">Home</a></li>
+        <li class="breadcrumb-item"><a href="catalog.html">Catalog</a></li>
+        <li class="breadcrumb-item active" aria-current="page" id="pdBreadcrumbName">Dress Details</li>
+      </ol>
+    </div>
+  </nav>
+
+  <section class="py-5">
+    <div class="container">
+      <div class="row g-5 align-items-start">
+        <!-- Gallery: Front, Fabric Zoom & 5s Motion / Video -->
+        <div class="col-lg-6 sticky-lg-top" style="top: 90px; z-index: 10;">
+          <div class="card border-2 overflow-hidden mb-3 position-relative">
+            <img id="pdMainImg" src="" class="w-100" style="aspect-ratio: 4/5; object-fit: cover;" alt="">
+            <video id="pdMainVideo" class="w-100 d-none" style="aspect-ratio: 4/5; object-fit: cover;" autoplay muted loop playsinline controls></video>
+            <span id="pdMotionBadge" class="badge bg-dark bg-opacity-75 position-absolute top-0 start-0 m-3 d-none">
+              <i class="fa fa-play-circle me-1"></i> 5s Motion Preview
+            </span>
+          </div>
+          <div class="row g-2" id="pdThumbs"></div>
+        </div>
+
+        <!-- Product Info -->
+        <div class="col-lg-6">
+          <span id="pdTag" class="badge mb-2 d-none"></span>
+          <h1 id="pdTitle" class="display-6 fw-bold mb-2">Loading item...</h1>
+          <p class="fs-4 price mb-3" id="pdPrice">&#8377;0</p>
+          <p id="pdDesc" class="text-muted mb-3"></p>
+
+          <!-- Dispatch Timeline -->
+          <div class="pd-dispatch-box d-flex align-items-start gap-2 mb-4">
+            <i class="fa fa-clock-o mt-1" style="color: #c0605f;"></i>
+            <div>
+              <div class="fw-semibold small" id="pdDispatchTitle">Ready to ship: Ships in 24–48 hrs</div>
+              <div class="text-muted" style="font-size: 12px;" id="pdDispatchSub">Express dispatch with live order tracking.</div>
+            </div>
+          </div>
+
+          <!-- Model & Sizing Notes + Custom Measurements -->
+          <div class="mb-4">
+            <div class="d-flex justify-content-between align-items-center mb-2">
+              <label class="fw-semibold small mb-0">Select Size: <span id="selectedSizeText" class="text-danger"></span></label>
+              <button type="button" class="btn btn-link btn-sm p-0 text-decoration-none" style="color: #c0605f;" data-bs-toggle="modal" data-bs-target="#sizeGuideModal">
+                Size Guide
+              </button>
+            </div>
+            <p class="small text-muted bg-light rounded px-3 py-2 mb-2" id="pdModelNote">
+              <strong>Model Fit:</strong> Model is 5'7" and wears size M.
+            </p>
+            <div class="d-flex flex-wrap gap-2" id="sizeButtons"></div>
+
+            <!-- Custom Measurements Form (Shown when "Custom Fit" is selected) -->
+            <div id="customMeasureBox" class="pd-custom-box mt-3 d-none">
+              <div class="d-flex justify-content-between align-items-center mb-2">
+                <span class="fw-semibold small" style="color: #c0605f;">Custom Measurements (Inches)</span>
+                <span class="text-muted" style="font-size: 11px;">Tailored to fit</span>
+              </div>
+              <div class="row g-2">
+                <div class="col-6">
+                  <input type="number" id="cmBust" class="form-control form-control-sm" placeholder="Bust (e.g. 34)" min="28" max="54">
+                </div>
+                <div class="col-6">
+                  <input type="number" id="cmWaist" class="form-control form-control-sm" placeholder="Waist (e.g. 28)" min="22" max="48">
+                </div>
+                <div class="col-6">
+                  <input type="number" id="cmHip" class="form-control form-control-sm" placeholder="Hip (e.g. 38)" min="30" max="56">
+                </div>
+                <div class="col-6">
+                  <input type="number" id="cmLength" class="form-control form-control-sm" placeholder="Length (e.g. 54)" min="34" max="62">
+                </div>
+              </div>
+              <div id="cmError" class="text-danger small mt-2 d-none">Please fill in Bust, Waist, Hip, and Length.</div>
+            </div>
+          </div>
+
+          <!-- Quantity -->
+          <div class="mb-4">
+            <label class="fw-semibold small d-block mb-2">Quantity</label>
+            <div class="input-group" style="width: 140px;">
+              <button class="btn btn-outline-secondary" type="button" id="qtyDec" aria-label="Decrease quantity">&minus;</button>
+              <input type="text" id="pdQty" class="form-control text-center bg-white" value="1" readonly aria-label="Quantity">
+              <button class="btn btn-outline-secondary" type="button" id="qtyInc" aria-label="Increase quantity">+</button>
+            </div>
+          </div>
+
+          <!-- Primary CTAs + Fit Help -->
+          <div class="d-flex gap-2 mb-2">
+            <button type="button" class="btn btn-boutique btn-lg flex-grow-1" id="pdAddCartBtn">
+              <i class="fa fa-shopping-bag me-1"></i> Add to Cart
+            </button>
+            <button type="button" id="pdWishBtn" class="btn btn-outline-danger btn-lg px-4" title="Save to wishlist" aria-label="Save to wishlist">
+              <i class="fa fa-heart-o"></i>
+            </button>
+          </div>
+          <a id="pdWhatsappBtn" href="contact.html" class="btn btn-outline-success w-100 mb-2">
+            <i class="fa fa-comments-o me-1"></i> Need Size or Fit Help? Contact Us
+          </a>
+          <p class="text-center text-muted mb-3" style="font-size: 12px;" id="pdReturnNote">
+            7-day easy exchange on standard sizes &bull; Custom-stitched orders are final sale
+          </p>
+
+          <!-- Trust Strip -->
+          <div class="row g-2 text-center mb-4 py-2 border-top border-bottom small text-muted">
+            <div class="col-4">
+              <i class="fa fa-refresh d-block mb-1 text-dark"></i>
+              7-Day Exchange
+            </div>
+            <div class="col-4">
+              <i class="fa fa-scissors d-block mb-1 text-dark"></i>
+              Custom Fit
+            </div>
+            <div class="col-4">
+              <i class="fa fa-shield d-block mb-1 text-dark"></i>
+              COD &amp; UPI
+            </div>
+          </div>
+
+          <!-- Fabric, Lining & Care + Delivery Accordion -->
+          <div class="accordion mb-4" id="pdAccordion">
+            <div class="accordion-item">
+              <h2 class="accordion-header">
+                <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#pdFabric"
+                  aria-expanded="true" aria-controls="pdFabric">
+                  Fabric, Lining &amp; Care
+                </button>
+              </h2>
+              <div id="pdFabric" class="accordion-collapse collapse show" data-bs-parent="#pdAccordion">
+                <div class="accordion-body small" id="pdFabricText"></div>
+              </div>
+            </div>
+            <div class="accordion-item">
+              <h2 class="accordion-header">
+                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                  data-bs-target="#pdShipping" aria-expanded="false" aria-controls="pdShipping">
+                  Delivery &amp; Custom Tailoring
+                </button>
+              </h2>
+              <div id="pdShipping" class="accordion-collapse collapse" data-bs-parent="#pdAccordion">
+                <div class="accordion-body small">
+                  Free delivery on orders above &#8377;1,999. Need custom sleeve length or blouse fitting? Select <strong>Custom Fit</strong> above or reach out on our <a href="contact.html">Contact page</a>.
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Complete the Look -->
+          <div class="border-top pt-4">
+            <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-3">
+              <h5 class="mb-0 fw-semibold">Complete the Look</h5>
+              <div class="small">
+                <a href="catalog.html?category=jewellery" class="text-decoration-none me-2" style="color: #c0605f;">All Jewellery &rarr;</a>
+                <a href="catalog.html?category=footwear" class="text-decoration-none" style="color: #c0605f;">All Heels &amp; Juttis &rarr;</a>
+              </div>
+            </div>
+            <div class="d-flex flex-column gap-2" id="completeLookList"></div>
+          </div>
+        </div>
+      </div>
+
+      <hr class="my-5">
+
+      <div>
+        <h3 class="mb-4">You May Also Like</h3>
+        <div class="row row-cols-2 row-cols-md-4 g-3 g-md-4" id="relatedGrid"></div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="row g-4">
+        <div class="col-6 col-md-3">
+          <img src="favicon.ico" alt="Megha Boutique" width="52" height="52" class="footer-logo-img mb-2">
+          <p>Dresses made with love for every occasion.</p>
+        </div>
+        <div class="col-6 col-md-3">
+          <h5>Quick Links</h5>
+          <ul class="list-unstyled">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="contact.html">Contact</a></li>
+          </ul>
+        </div>
+        <div class="col-12 col-md-3">
+          <h5>Newsletter</h5>
+          <form class="input-group" action="#">
+            <input type="email" class="form-control" name="email" placeholder="Your email" aria-label="Your email" required>
+            <button class="btn btn-pink" type="submit">Join</button>
+          </form>
+        </div>
+        <div class="col-12 col-md-3">
+          <h5>Follow Us</h5>
+          <div class="d-flex gap-2">
+            <a class="icon-btn" href="#" title="Instagram"><i class="fa fa-instagram"></i></a>
+            <a class="icon-btn" href="contact.html" title="Contact"><i class="fa fa-whatsapp"></i></a>
+            <a class="icon-btn" href="mailto:sccca@sarvajanikuniversity.ac.in" title="Email"><i class="fa fa-envelope"></i></a>
+            <a class="icon-btn" href="contact.html" title="Call"><i class="fa fa-phone"></i></a>
+          </div>
+        </div>
+      </div>
+      <hr>
+      <p class="text-center small mb-0"><span class="heart">&hearts;</span> &copy; 2026 Megha Boutique. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <!-- Size Guide Modal -->
+  <div class="modal fade" id="sizeGuideModal" tabindex="-1" aria-labelledby="sizeGuideLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title" id="sizeGuideLabel">Megha Boutique Size Guide</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+          <ul class="nav nav-pills nav-fill mb-3" role="tablist">
+            <li class="nav-item" role="presentation">
+              <button class="nav-link active" data-bs-toggle="pill" data-bs-target="#dressSizesPane" type="button" role="tab">Dresses &amp; Suits</button>
+            </li>
+            <li class="nav-item" role="presentation">
+              <button class="nav-link" data-bs-toggle="pill" data-bs-target="#footwearSizesPane" type="button" role="tab">Heels &amp; Juttis</button>
+            </li>
+          </ul>
+
+          <div class="tab-content">
+            <div class="tab-pane fade show active" id="dressSizesPane" role="tabpanel">
+              <table class="table table-sm table-bordered text-center align-middle mb-2">
+                <thead class="table-light">
+                  <tr><th>Size</th><th>Bust (in)</th><th>Waist (in)</th><th>Hip (in)</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td>XS</td><td>32</td><td>26</td><td>35</td></tr>
+                  <tr><td>S</td><td>34</td><td>28</td><td>37</td></tr>
+                  <tr><td>M</td><td>36</td><td>30</td><td>39</td></tr>
+                  <tr><td>L</td><td>38</td><td>32</td><td>41</td></tr>
+                  <tr><td>XL</td><td>40</td><td>34</td><td>43</td></tr>
+                  <tr><td>XXL</td><td>42</td><td>36</td><td>45</td></tr>
+                </tbody>
+              </table>
+              <p class="small text-muted mb-0">Between sizes? Choose <strong>Custom Fit</strong> to enter your exact measurements.</p>
+            </div>
+
+            <div class="tab-pane fade" id="footwearSizesPane" role="tabpanel">
+              <table class="table table-sm table-bordered text-center align-middle mb-2">
+                <thead class="table-light">
+                  <tr><th>UK Size</th><th>EU Size</th><th>Foot Length (cm)</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td>UK 4</td><td>37</td><td>23.0</td></tr>
+                  <tr><td>UK 5</td><td>38</td><td>23.8</td></tr>
+                  <tr><td>UK 6</td><td>39</td><td>24.5</td></tr>
+                  <tr><td>UK 7</td><td>40</td><td>25.4</td></tr>
+                  <tr><td>UK 8</td><td>41</td><td>26.2</td></tr>
+                </tbody>
+              </table>
+              <p class="small text-muted mb-0">For wide feet in embroidered juttis, sizing up by 1 size is recommended.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast-container position-fixed bottom-0 end-0 p-3" style="z-index: 1100;">
+    <div id="shopToast" class="toast align-items-center text-bg-dark border-0" role="status" aria-live="polite" aria-atomic="true">
+      <div class="d-flex">
+        <div class="toast-body" id="toastMsg"></div>
+        <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" aria-label="Close"></button>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js" crossorigin="anonymous"></script>
+  <script src="products.js"></script>
+  <script src="shop.js"></script>
+  <script>
+    (function () {
+      var allProducts = typeof PRODUCTS !== "undefined" && Array.isArray(PRODUCTS) ? PRODUCTS : [];
+      var PLACEHOLDER = "data:image/svg+xml," + encodeURIComponent(
+        '<svg xmlns="http://www.w3.org/2000/svg" width="400" height="500"><rect width="100%" height="100%" fill="#f2bcbc"/><text x="50%" y="50%" fill="#2b2323" font-family="Arial" font-size="20" text-anchor="middle">Image coming soon</text></svg>'
+      );
+
+      var toastEl = document.getElementById("shopToast");
+      var shopToast = (typeof bootstrap !== "undefined" && toastEl) ? new bootstrap.Toast(toastEl, { delay: 2500 }) : null;
+
+      function showToast(msg) {
+        var el = document.getElementById("toastMsg");
+        if (el) el.textContent = msg;
+        if (shopToast) shopToast.show();
+      }
+
+      function formatRupees(amount) {
+        if (typeof window.formatPrice === "function") return window.formatPrice(amount);
+        return "\u20B9" + Number(amount || 0).toLocaleString("en-IN");
+      }
+
+      function resolveProduct() {
+        var params = new URLSearchParams(window.location.search);
+        var rawId = params.get("id");
+
+        if (rawId != null && rawId !== "") {
+          var byId = allProducts.find(function (p) { return String(p.id) === String(rawId); });
+          if (byId) return byId;
+
+          var byCategory = allProducts.find(function (p) {
+            return String(p.category || "").toLowerCase() === String(rawId).toLowerCase();
+          });
+          if (byCategory) return byCategory;
+        }
+
+        return allProducts[0] || {
+          id: 1,
+          name: "Pink Embroidered Suit",
+          category: "suit",
+          price: 2499,
+          oldPrice: null,
+          badge: "",
+          sizes: ["XS", "S", "M", "L", "XL", "2XL", "3XL"],
+          fabric: "Georgette",
+          desc: "Soft georgette with hand embroidery.",
+          image: "suit1.jpg"
+        };
+      }
+
+      var currentProduct = resolveProduct();
+      var cat = String(currentProduct.category || "").toLowerCase();
+      var isEthnicOrWedding = ["suit", "anarkali", "wedding", "ethnic", "lehenga"].indexOf(cat) !== -1;
+
+      var defaultSizes = cat === "jewellery"
+        ? ["Free Size"]
+        : cat === "footwear"
+          ? ["UK 4", "UK 5", "UK 6", "UK 7", "UK 8"]
+          : ["XS", "S", "M", "L", "XL", "2XL", "3XL"];
+
+      var baseSizes = Array.isArray(currentProduct.sizes) && currentProduct.sizes.length
+        ? currentProduct.sizes.slice()
+        : defaultSizes;
+      if (isEthnicOrWedding && baseSizes.indexOf("Custom Fit") === -1) {
+        baseSizes.push("Custom Fit");
+      }
+
+      var availableSizes = baseSizes;
+      var selectedSize = availableSizes.indexOf("M") !== -1 ? "M" : availableSizes[0];
+
+      function renderSizes() {
+        var container = document.getElementById("sizeButtons");
+        container.innerHTML = availableSizes.map(function (sz) {
+          var activeClass = sz === selectedSize ? " active" : "";
+          return '<button type="button" class="btn btn-filter px-3' + activeClass + '" data-size="' + sz + '">' + sz + "</button>";
+        }).join("");
+        document.getElementById("selectedSizeText").textContent = selectedSize;
+
+        var customBox = document.getElementById("customMeasureBox");
+        if (selectedSize === "Custom Fit") {
+          customBox.classList.remove("d-none");
+        } else {
+          customBox.classList.add("d-none");
+          document.getElementById("cmError").classList.add("d-none");
+        }
+      }
+
+      function setMainMedia(item) {
+        var mainImg = document.getElementById("pdMainImg");
+        var mainVideo = document.getElementById("pdMainVideo");
+        var motionBadge = document.getElementById("pdMotionBadge");
+
+        mainImg.classList.remove("pd-zoom-detail", "pd-motion-active");
+        motionBadge.classList.add("d-none");
+
+        if (item.type === "video") {
+          mainImg.classList.add("d-none");
+          mainVideo.src = item.src;
+          mainVideo.classList.remove("d-none");
+          mainVideo.play().catch(function () {});
+        } else {
+          mainVideo.pause();
+          mainVideo.classList.add("d-none");
+          mainImg.src = item.src;
+          mainImg.classList.remove("d-none");
+          if (item.mode === "zoom") {
+            mainImg.classList.add("pd-zoom-detail");
+          } else if (item.mode === "motion") {
+            mainImg.classList.add("pd-motion-active");
+            motionBadge.classList.remove("d-none");
+          }
+        }
+      }
+
+      document.getElementById("pdMainImg").addEventListener("click", function () {
+        if (!this.classList.contains("pd-motion-active")) {
+          this.classList.toggle("pd-zoom-detail");
+        }
+      });
+
+      function renderProduct() {
+        document.title = currentProduct.name + " - Megha Boutique";
+        document.getElementById("pdBreadcrumbName").textContent = currentProduct.name;
+        document.getElementById("pdTitle").textContent = currentProduct.name;
+        document.getElementById("pdPrice").textContent = formatRupees(currentProduct.price);
+        document.getElementById("pdDesc").textContent = currentProduct.desc || "";
+
+        var dispatchTitle = document.getElementById("pdDispatchTitle");
+        var dispatchSub = document.getElementById("pdDispatchSub");
+        if (currentProduct.dispatch) {
+          dispatchTitle.textContent = currentProduct.dispatch;
+        } else if (isEthnicOrWedding) {
+          dispatchTitle.textContent = "Made to order: Ships in 7–10 days";
+          dispatchSub.textContent = "Hand-finished & tailored to your size or custom measurements.";
+        } else {
+          dispatchTitle.textContent = "Ready to ship: Ships in 24–48 hrs";
+          dispatchSub.textContent = "Express dispatch from our boutique with live tracking.";
+        }
+
+        var defaultFit = cat === "jewellery"
+          ? "Lightweight comfort fit. One size fits all."
+          : cat === "footwear"
+            ? "True to UK/India shoe size. Cushioned sole for all-day wear."
+            : "Model is 5'7\" (170 cm) and wears size M. True to size.";
+        document.getElementById("pdModelNote").innerHTML =
+          "<strong>Fit Note:</strong> " + (currentProduct.modelNote || defaultFit);
+
+        document.getElementById("pdReturnNote").textContent = cat === "jewellery"
+          ? "Non-returnable for hygiene • Free replacement if damaged in transit"
+          : "7-day easy exchange on standard sizes • Custom-stitched orders are final sale";
+
+        var fabric = currentProduct.fabric || "Premium Boutique Blend";
+        var lining = currentProduct.lining || (isEthnicOrWedding ? "100% Cotton Mulmul Lining" : "Soft Breathable Lining");
+        var padding = currentProduct.padding || (isEthnicOrWedding ? "Optional Soft Cups" : "Unpadded");
+        var pockets = currentProduct.pockets || "Hidden Side Pockets";
+        var care = currentProduct.care || (isEthnicOrWedding ? "Dry Clean Only" : "Gentle Hand Wash / Dry Clean");
+
+        if (cat === "jewellery" || cat === "footwear") {
+          document.getElementById("pdFabricText").innerHTML =
+            '<div class="row g-2">' +
+              '<div class="col-12"><div class="pd-spec-box"><div class="text-muted" style="font-size:11px;">Material &amp; Finish</div><div class="fw-semibold">' + fabric + '</div></div></div>' +
+              '<div class="col-12"><div class="pd-spec-box"><div class="text-muted" style="font-size:11px;">Care Instructions</div><div class="fw-semibold">' + care + '</div></div></div>' +
+            '</div>';
+        } else {
+          document.getElementById("pdFabricText").innerHTML =
+            '<div class="row g-2">' +
+              '<div class="col-6"><div class="pd-spec-box"><div class="text-muted" style="font-size:11px;">Outer Fabric</div><div class="fw-semibold">' + fabric + '</div></div></div>' +
+              '<div class="col-6"><div class="pd-spec-box"><div class="text-muted" style="font-size:11px;">Inner Lining</div><div class="fw-semibold">' + lining + '</div></div></div>' +
+              '<div class="col-6"><div class="pd-spec-box"><div class="text-muted" style="font-size:11px;">Padding</div><div class="fw-semibold">' + padding + '</div></div></div>' +
+              '<div class="col-6"><div class="pd-spec-box"><div class="text-muted" style="font-size:11px;">Pockets</div><div class="fw-semibold">' + pockets + '</div></div></div>' +
+              '<div class="col-12"><div class="pd-spec-box"><div class="text-muted" style="font-size:11px;">Wash Care</div><div class="fw-semibold">' + care + '</div></div></div>' +
+            '</div>';
+        }
+
+        var tagEl = document.getElementById("pdTag");
+        if (currentProduct.badge) {
+          tagEl.textContent = currentProduct.badge;
+          tagEl.className = "badge mb-2 " + (currentProduct.badge === "Sale" ? "bg-danger" : "bg-dark");
+        } else {
+          tagEl.className = "badge mb-2 d-none";
+        }
+
+        var mainSrc = currentProduct.image ? "images/" + encodeURIComponent(currentProduct.image) : PLACEHOLDER;
+        var mediaList = [];
+        if (Array.isArray(currentProduct.images) && currentProduct.images.length) {
+          mediaList = currentProduct.images.map(function (imgName, i) {
+            var labels = ["Front", "Back", "Detail"];
+            return { type: "image", mode: "normal", src: "images/" + encodeURIComponent(imgName), label: labels[i] || ("View " + (i + 1)) };
+          });
+        } else {
+          mediaList = [
+            { type: "image", mode: "normal", src: mainSrc, label: "Front" },
+            { type: "image", mode: "zoom",   src: mainSrc, label: "Fabric Zoom" },
+            { type: "image", mode: "motion", src: mainSrc, label: "5s Motion" }
+          ];
+        }
+        if (currentProduct.video) {
+          mediaList.push({ type: "video", src: "images/" + encodeURIComponent(currentProduct.video), label: "5s Walk" });
+        }
+
+        var mainImg = document.getElementById("pdMainImg");
+        mainImg.src = mediaList[0].src;
+        mainImg.alt = currentProduct.name;
+        mainImg.addEventListener("error", function () {
+          if (mainImg.src !== PLACEHOLDER) mainImg.src = PLACEHOLDER;
+        }, { once: true });
+
+        var thumbsEl = document.getElementById("pdThumbs");
+        thumbsEl.innerHTML = mediaList.map(function (m, idx) {
+          var activeCls = idx === 0 ? " pd-thumb-active" : "";
+          var preview = m.type === "video"
+            ? '<div class="d-flex flex-column align-items-center justify-content-center bg-dark text-white rounded-3 h-100" style="aspect-ratio:4/5;cursor:pointer;"><i class="fa fa-play-circle fs-4 mb-1"></i><span style="font-size:11px;">' + m.label + '</span></div>'
+            : '<div class="position-relative"><img src="' + m.src + '" alt="' + m.label + '" class="img-fluid rounded-3 border fallback-thumb' + activeCls + '" style="aspect-ratio:4/5;object-fit:cover;cursor:pointer;"><span class="badge bg-dark bg-opacity-75 position-absolute bottom-0 start-50 translate-middle-x mb-1" style="font-size:10px;">' + m.label + '</span></div>';
+          return '<div class="col-3" data-media-idx="' + idx + '">' + preview + '</div>';
+        }).join("");
+
+        thumbsEl.querySelectorAll("[data-media-idx]").forEach(function (col) {
+          col.addEventListener("click", function () {
+            var idx = Number(col.dataset.mediaIdx);
+            setMainMedia(mediaList[idx]);
+            thumbsEl.querySelectorAll("img").forEach(function (im) { im.classList.remove("pd-thumb-active"); });
+            var clickedImg = col.querySelector("img");
+            if (clickedImg) clickedImg.classList.add("pd-thumb-active");
+          });
+        });
+
+        thumbsEl.querySelectorAll("img.fallback-thumb").forEach(function (img) {
+          img.addEventListener("error", function () {
+            if (img.src !== PLACEHOLDER) img.src = PLACEHOLDER;
+          }, { once: true });
+        });
+
+        renderSizes();
+        syncWishlistButton();
+
+        var styleGroup = isEthnicOrWedding ? "ethnic" : "party";
+        var matchJewel = allProducts.find(function (p) {
+          return String(p.category).toLowerCase() === "jewellery" && p.matchWith === styleGroup;
+        });
+        var matchShoe = allProducts.find(function (p) {
+          return String(p.category).toLowerCase() === "footwear" && p.matchWith === styleGroup;
+        });
+        var pairings = [matchJewel, matchShoe].filter(Boolean);
+        if (!pairings.length) {
+          pairings = allProducts.filter(function (p) { return String(p.id) !== String(currentProduct.id); }).slice(0, 2);
+        }
+
+        var lookEl = document.getElementById("completeLookList");
+        lookEl.innerHTML = pairings.map(function (item) {
+          var pImg = item.image ? "images/" + encodeURIComponent(item.image) : PLACEHOLDER;
+          var isShoe = String(item.category).toLowerCase() === "footwear";
+          var sizeSelect = isShoe
+            ? '<select class="form-select form-select-sm d-inline-block w-auto me-1 pair-size-select">' +
+                (item.sizes || ["UK 5", "UK 6", "UK 7"]).map(function (s) { return '<option value="' + s + '">' + s + '</option>'; }).join("") +
+              '</select>'
+            : '';
+          return (
+            '<div class="d-flex align-items-center justify-content-between p-2 border rounded-3 bg-white gap-2">' +
+              '<div class="d-flex align-items-center gap-2">' +
+                '<a href="products.html?id=' + encodeURIComponent(item.id) + '">' +
+                  '<img src="' + pImg + '" alt="' + item.name + '" class="rounded fallback-rel" style="width:48px;height:56px;object-fit:cover;">' +
+                '</a>' +
+                '<div>' +
+                  '<a href="products.html?id=' + encodeURIComponent(item.id) + '" class="fw-semibold small text-dark text-decoration-none">' + item.name + '</a>' +
+                  '<div class="text-muted" style="font-size:12px;">' + formatRupees(item.price) + '</div>' +
+                '</div>' +
+              '</div>' +
+              '<div class="d-flex align-items-center shrink-0">' +
+                sizeSelect +
+                '<button type="button" class="btn btn-sm btn-outline-dark add-pairing-btn" data-pair-id="' + item.id + '">+ Add</button>' +
+              '</div>' +
+            '</div>'
+          );
+        }).join("");
+
+        var relatedEl = document.getElementById("relatedGrid");
+        var related = allProducts.filter(function (p) { return String(p.id) !== String(currentProduct.id); }).slice(0, 4);
+        relatedEl.innerHTML = related.map(function (item) {
+          var relImg = item.image ? "images/" + encodeURIComponent(item.image) : PLACEHOLDER;
+          return (
+            '<div class="col">' +
+              '<div class="card h-100 product-card">' +
+                '<a href="products.html?id=' + encodeURIComponent(item.id) + '">' +
+                  '<img src="' + relImg + '" class="card-img-top fallback-rel" alt="' + item.name + '" loading="lazy">' +
+                "</a>" +
+                '<div class="card-body d-flex flex-column">' +
+                  '<h5 class="card-title"><a href="products.html?id=' + encodeURIComponent(item.id) + '" class="text-decoration-none text-dark">' + item.name + "</a></h5>" +
+                  '<p class="price mt-auto">' + formatRupees(item.price) + "</p>" +
+                  '<a href="products.html?id=' + encodeURIComponent(item.id) + '" class="btn btn-boutique btn-sm">View Details</a>' +
+                "</div>" +
+              "</div>" +
+            "</div>"
+          );
+        }).join("");
+
+        document.querySelectorAll("img.fallback-rel").forEach(function (img) {
+          img.addEventListener("error", function () {
+            if (img.src !== PLACEHOLDER) img.src = PLACEHOLDER;
+          }, { once: true });
+        });
+
+        if (typeof window.updateBadges === "function") {
+          window.updateBadges();
+        }
+      }
+
+      function syncWishlistButton() {
+        var list = typeof window.getWishlist === "function" ? window.getWishlist() : [];
+        var saved = list.some(function (id) { return String(id) === String(currentProduct.id); });
+        var icon = document.querySelector("#pdWishBtn i");
+        if (icon) {
+          icon.classList.toggle("fa-heart", saved);
+          icon.classList.toggle("fa-heart-o", !saved);
+        }
+      }
+
+      document.getElementById("sizeButtons").addEventListener("click", function (event) {
+        var btn = event.target.closest("[data-size]");
+        if (!btn) return;
+        selectedSize = btn.dataset.size;
+        renderSizes();
+      });
+
+      document.getElementById("completeLookList").addEventListener("click", function (event) {
+        var btn = event.target.closest(".add-pairing-btn");
+        if (!btn) return;
+        var pairId = Number(btn.dataset.pairId);
+        var row = btn.closest(".d-flex.border");
+        var sel = row ? row.querySelector(".pair-size-select") : null;
+        var pairSize = sel ? sel.value : "Free Size";
+        if (typeof window.addToCart === "function") {
+          window.addToCart(pairId, pairSize, 1);
+        }
+        showToast("Added matching item to cart (" + pairSize + ")");
+      });
+
+      document.getElementById("qtyDec").addEventListener("click", function () {
+        var input = document.getElementById("pdQty");
+        var val = Math.max(1, Number(input.value) || 1);
+        if (val > 1) input.value = val - 1;
+      });
+
+      document.getElementById("qtyInc").addEventListener("click", function () {
+        var input = document.getElementById("pdQty");
+        var val = Math.max(1, Number(input.value) || 1);
+        input.value = val + 1;
+      });
+
+      document.getElementById("pdAddCartBtn").addEventListener("click", function () {
+        var qty = Math.max(1, Number(document.getElementById("pdQty").value) || 1);
+        var sizeLabel = selectedSize;
+
+        if (selectedSize === "Custom Fit") {
+          var bust = document.getElementById("cmBust").value.trim();
+          var waist = document.getElementById("cmWaist").value.trim();
+          var hip = document.getElementById("cmHip").value.trim();
+          var len = document.getElementById("cmLength").value.trim();
+          if (!bust || !waist || !hip || !len) {
+            document.getElementById("cmError").classList.remove("d-none");
+            return;
+          }
+          document.getElementById("cmError").classList.add("d-none");
+          sizeLabel = "Custom (B:" + bust + " W:" + waist + " H:" + hip + " L:" + len + ")";
+        }
+
+        if (typeof window.addToCart === "function") {
+          window.addToCart(currentProduct.id, sizeLabel, qty);
+        }
+        showToast("Added " + qty + " × " + currentProduct.name + " to cart");
+      });
+
+      document.getElementById("pdWishBtn").addEventListener("click", function () {
+        if (typeof window.toggleWishlist === "function") {
+          var added = window.toggleWishlist(currentProduct.id);
+          syncWishlistButton();
+          showToast(added ? "Saved to wishlist" : "Removed from wishlist");
+        }
+      });
+
+      renderProduct();
+    })();
+  </script>
+</body>
+</html>

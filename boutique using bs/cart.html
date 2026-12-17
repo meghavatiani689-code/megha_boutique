@@ -1,0 +1,605 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Shopping Cart - Megha Boutique</title>
+  <link rel="shortcut icon" href="favicon.ico">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <nav id="mainNav" class="navbar navbar-expand-lg bg-white sticky-top">
+    <div class="container-fluid px-lg-5">
+      <a class="navbar-brand d-flex align-items-center" href="index.html" aria-label="Megha Boutique">
+        <img src="favicon.ico" alt="Megha Boutique Logo" width="48" height="48" class="brand-logo-img">
+      </a>
+
+      <div class="d-flex align-items-center gap-3 ms-auto me-2 order-lg-last">
+        <a class="nav-icon position-relative" href="wishlist.html" aria-label="Wishlist">
+          <i class="fa fa-heart-o"></i><span class="badge rounded-pill nav-badge d-none" data-count="wishlist">0</span>
+        </a>
+        <a class="nav-icon position-relative" href="cart.html" aria-label="Cart">
+          <i class="fa fa-shopping-bag"></i><span class="badge rounded-pill nav-badge d-none" data-count="cart">0</span>
+        </a>
+      </div>
+
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarTogglerDemo01"
+        aria-controls="navbarTogglerDemo01" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <div class="collapse navbar-collapse" id="navbarTogglerDemo01">
+        <ul class="navbar-nav mx-auto mb-2 mb-lg-0">
+          <li class="nav-item">
+            <a class="nav-link" href="index.html">Home</a>
+          </li>
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" aria-current="page" href="#" role="button"
+              data-bs-toggle="dropdown" aria-expanded="false">Catalog</a>
+            <ul class="dropdown-menu">
+              <li><a class="dropdown-item" href="catalog.html">All dresses</a></li>
+              <li><a class="dropdown-item" href="catalog.html?category=suit">Suits</a></li>
+              <li><a class="dropdown-item" href="catalog.html?category=gown">Gowns</a></li>
+              <li><a class="dropdown-item" href="catalog.html?category=dress">Summer Dresses</a></li>
+              <li><a class="dropdown-item" href="catalog.html?category=anarkali">Anarkali</a></li>
+              <li><hr class="dropdown-divider"></li>
+              <li><a class="dropdown-item" href="catalog.html?category=jewellery">Jewellery</a></li>
+              <li><a class="dropdown-item" href="catalog.html?category=footwear">Heels &amp; Juttis</a></li>
+            </ul>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="collection.html">Collection</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="about.html">About</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="contact.html">Contact</a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <nav aria-label="breadcrumb" class="breadcrumb-bar">
+    <div class="container">
+      <ol class="breadcrumb mb-0">
+        <li class="breadcrumb-item"><a href="index.html">Home</a></li>
+        <li class="breadcrumb-item active" aria-current="page">Shopping Cart</li>
+      </ol>
+    </div>
+  </nav>
+
+  <header class="catalog-head py-4 anim-rise">
+    <div class="container">
+      <h1 class="catalog-title mb-1">Your Shopping Cart</h1>
+      <p class="mb-0" id="cartSubtitle">Review your selected items</p>
+    </div>
+  </header>
+
+  <main class="py-4 anim-fade">
+    <div class="container">
+
+      <div class="row g-4" id="cartContent">
+        <div class="col-lg-8">
+          <div class="d-flex justify-content-between align-items-center mb-3">
+            <span class="fw-semibold" id="cartItemCount">0 items</span>
+            <button type="button" class="btn btn-sm btn-outline-secondary d-none" id="clearCartBtn">Clear cart</button>
+          </div>
+          <div id="cartItemsList" class="d-flex flex-column gap-3"></div>
+        </div>
+
+        <div class="col-lg-4">
+          <div class="card border-0 shadow-sm p-4" id="orderSummary">
+            <h4 class="mb-3">Order Summary</h4>
+            <div class="d-flex justify-content-between mb-2">
+              <span>Subtotal</span>
+              <span id="subtotalAmount">&#8377;0</span>
+            </div>
+            <div class="d-flex justify-content-between mb-2">
+              <span>Delivery</span>
+              <span id="shippingAmount">Free</span>
+            </div>
+            <hr>
+            <div class="d-flex justify-content-between fw-semibold fs-5 mb-4">
+              <span>Total</span>
+              <span id="totalAmount">&#8377;0</span>
+            </div>
+            <button type="button" class="btn btn-boutique w-100 mb-2" id="checkoutBtn">Proceed to Checkout</button>
+            <a href="catalog.html" class="btn btn-filter w-100">Continue Shopping</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="text-center py-5 d-none" id="emptyCartState">
+        <h3>Your cart is currently empty</h3>
+        <p class="text-muted">Explore our catalog to find dresses, jewellery, and heels for your next occasion.</p>
+        <a href="catalog.html" class="btn btn-boutique mt-2">Browse Catalog</a>
+      </div>
+
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="row g-4">
+        <div class="col-6 col-md-3">
+          <img src="favicon.ico" alt="Megha Boutique" width="52" height="52" class="footer-logo-img mb-2">
+          <p>Dresses made with love for every occasion.</p>
+        </div>
+        <div class="col-6 col-md-3">
+          <h5>Quick Links</h5>
+          <ul class="list-unstyled">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="contact.html">Contact</a></li>
+          </ul>
+        </div>
+        <div class="col-12 col-md-3">
+          <h5>Newsletter</h5>
+          <form class="input-group" action="#">
+            <input type="email" class="form-control" name="email" placeholder="Your email" aria-label="Your email" required>
+            <button class="btn btn-pink" type="submit">Join</button>
+          </form>
+        </div>
+        <div class="col-12 col-md-3">
+          <h5>Follow Us</h5>
+          <div class="d-flex gap-2">
+            <a class="icon-btn" href="#" title="Instagram"><i class="fa fa-instagram"></i></a>
+            <a class="icon-btn" href="https://wa.me/91XXXXX XXXXX" title="WhatsApp"><i class="fa fa-whatsapp"></i></a>
+            <a class="icon-btn" href="mailto:sccca@sarvajanikuniversity.ac.in" title="Email"><i class="fa fa-envelope"></i></a>
+            <a class="icon-btn" href="tel:+91XXXXX XXXXX" title="Call"><i class="fa fa-phone"></i></a>
+          </div>
+        </div>
+      </div>
+      <hr>
+      <p class="text-center small mb-0"><span class="heart">&hearts;</span> &copy; 2026 Megha Boutique. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <div class="social-bar d-none d-md-block">
+    <a href="#" class="soc-insta" title="Instagram"><i class="fa fa-instagram"></i></a>
+    <a href="https://wa.me/91XXXXX XXXXX" class="soc-whatsapp" title="WhatsApp"><i class="fa fa-whatsapp"></i></a>
+    <a href="mailto:sccca@sarvajanikuniversity.ac.in" class="soc-mail" title="Email"><i class="fa fa-envelope"></i></a>
+    <a href="tel:+91XXXXX XXXXX" class="soc-call" title="Call"><i class="fa fa-phone"></i></a>
+  </div>
+
+  <button type="button" id="topBtn" title="Go to top" aria-label="Go to top"><i class="fa fa-chevron-up"></i></button>
+
+  <div class="modal fade" id="checkoutModal" tabindex="-1" aria-labelledby="checkoutModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title" id="checkoutModalLabel">Checkout</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+          <form id="checkoutForm" novalidate>
+            <div class="mb-3">
+              <label for="custName" class="form-label small fw-semibold">Full Name</label>
+              <input type="text" class="form-control" id="custName" placeholder="e.g. Priya Sharma" required>
+            </div>
+            <div class="mb-3">
+              <label for="custEmail" class="form-label small fw-semibold">Email Address</label>
+              <input type="email" class="form-control" id="custEmail" placeholder="you@example.com" required>
+            </div>
+            <div class="mb-3">
+              <label for="custAddress" class="form-label small fw-semibold">Delivery Address</label>
+              <textarea class="form-control" id="custAddress" rows="2" placeholder="House/Flat no., Street, Landmark" required></textarea>
+            </div>
+            <div class="row g-2 mb-3">
+              <div class="col-7">
+                <label for="custCity" class="form-label small fw-semibold">City</label>
+                <input type="text" class="form-control" id="custCity" placeholder="Surat" required>
+              </div>
+              <div class="col-5">
+                <label for="custPin" class="form-label small fw-semibold">Pincode</label>
+                <input type="text" class="form-control" id="custPin" pattern="[0-9]{6}" maxlength="6" placeholder="395007" required>
+              </div>
+            </div>
+
+            <div class="mb-3">
+              <label class="form-label small fw-semibold d-block">Payment Method</label>
+              <div class="d-flex gap-2">
+                <input type="radio" class="btn-check" name="payMode" id="payCod" value="Cash on Delivery" checked>
+                <label class="btn btn-sm btn-filter flex-fill" for="payCod">Cash on Delivery</label>
+
+                <input type="radio" class="btn-check" name="payMode" id="payUpi" value="UPI / Card">
+                <label class="btn btn-sm btn-filter flex-fill" for="payUpi">UPI / Card</label>
+              </div>
+            </div>
+
+            <div class="p-3 rounded bg-light d-flex justify-content-between align-items-center mb-3">
+              <span class="fw-semibold">Order Total</span>
+              <span class="fw-bold fs-5" id="modalOrderTotal">&#8377;0</span>
+            </div>
+
+            <p class="text-danger small d-none mb-2" id="checkoutError">Please fill in all required delivery details.</p>
+            <button type="submit" class="btn btn-boutique w-100">Place Order</button>
+          </form>
+
+          <div id="orderSuccessBox" class="text-center py-3 d-none">
+            <div class="fs-1 text-success mb-2"><i class="fa fa-check-circle"></i></div>
+            <h5 class="mb-1">Order Confirmed!</h5>
+            <p class="text-muted small mb-3" id="orderSuccessMeta"></p>
+            <div class="text-start small bg-light rounded p-3 mb-3" id="orderSuccessItems"></div>
+            <a href="catalog.html" class="btn btn-boutique w-100">Continue Shopping</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast-container position-fixed bottom-0 end-0 p-3" style="z-index: 1100;">
+    <div id="shopToast" class="toast align-items-center text-bg-dark border-0" role="status" aria-live="polite" aria-atomic="true">
+      <div class="d-flex">
+        <div class="toast-body" id="toastMsg"></div>
+        <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" aria-label="Close"></button>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js" crossorigin="anonymous"></script>
+  <script src="products.js"></script>
+  <script src="shop.js"></script>
+  <script>
+    (function () {
+      var CART_KEYS = ["mb_cart"];
+      var PLACEHOLDER = "data:image/svg+xml," + encodeURIComponent(
+        '<svg xmlns="http://www.w3.org/2000/svg" width="400" height="500"><rect width="100%" height="100%" fill="#f2bcbc"/><text x="50%" y="50%" fill="#2b2323" font-family="Arial" font-size="20" text-anchor="middle">Image coming soon</text></svg>'
+      );
+
+      var allProducts = typeof PRODUCTS !== "undefined" && Array.isArray(PRODUCTS) ? PRODUCTS : [];
+      var toastEl = document.getElementById("shopToast");
+      var checkoutEl = document.getElementById("checkoutModal");
+      var shopToast = (typeof bootstrap !== "undefined" && toastEl) ? new bootstrap.Toast(toastEl, { delay: 2500 }) : null;
+      var checkoutModal = (typeof bootstrap !== "undefined" && checkoutEl) ? new bootstrap.Modal(checkoutEl) : null;
+
+      function formatRupees(amount) {
+        var num = Number(amount);
+        if (Number.isNaN(num)) num = 0;
+        if (typeof window.formatPrice === "function") {
+          try { return window.formatPrice(num); } catch (e) {}
+        }
+        return "\u20B9" + num.toLocaleString("en-IN");
+      }
+
+      function showToast(message) {
+        var msgEl = document.getElementById("toastMsg");
+        if (msgEl) msgEl.textContent = message;
+        if (shopToast) shopToast.show();
+      }
+
+      function escapeHtml(str) {
+        return String(str == null ? "" : str)
+          .replace(/&/g, "&amp;")
+          .replace(/"/g, "&quot;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;");
+      }
+
+      function detectCartKey() {
+        for (var i = 0; i < CART_KEYS.length; i++) {
+          if (localStorage.getItem(CART_KEYS[i]) !== null) return CART_KEYS[i];
+        }
+        return CART_KEYS[0];
+      }
+
+      function readCart() {
+        if (typeof window.getCart === "function") {
+          try {
+            var external = window.getCart();
+            if (Array.isArray(external)) return external.slice();
+          } catch (e) {}
+        }
+        var key = detectCartKey();
+        try {
+          var parsed = JSON.parse(localStorage.getItem(key) || "[]");
+          return Array.isArray(parsed) ? parsed : [];
+        } catch (e) {
+          return [];
+        }
+      }
+
+      function syncBadgesFallback(items) {
+        var totalQty = (Array.isArray(items) ? items : []).reduce(function (sum, item) {
+          if (typeof item === "object" && item !== null) {
+            return sum + (Math.max(1, Number(item.qty || item.quantity) || 1));
+          }
+          return sum + 1;
+        }, 0);
+        document.querySelectorAll('[data-count="cart"]').forEach(function (badge) {
+          badge.textContent = String(totalQty);
+          badge.classList.toggle("d-none", totalQty === 0);
+        });
+      }
+
+      function writeCart(items) {
+        var safeItems = Array.isArray(items) ? items : [];
+        var serialized = JSON.stringify(safeItems);
+        var key = detectCartKey();
+        localStorage.setItem(key, serialized);
+        if (safeItems.length === 0) {
+          CART_KEYS.forEach(function (k) { localStorage.setItem(k, "[]"); });
+        }
+        if (typeof window.saveCart === "function") {
+          try { window.saveCart(safeItems); } catch (e) {}
+        }
+        if (typeof window.updateBadges === "function") {
+          try { window.updateBadges(); } catch (e) {}
+        }
+        syncBadgesFallback(safeItems);
+      }
+
+      function clearAllCartState() {
+        if (typeof window.clearCart === "function") {
+          try { window.clearCart(); } catch (e) {}
+        }
+        CART_KEYS.forEach(function (k) {
+          localStorage.setItem(k, "[]");
+        });
+        if (typeof window.saveCart === "function") {
+          try { window.saveCart([]); } catch (e) {}
+        }
+        if (typeof window.updateBadges === "function") {
+          try { window.updateBadges(); } catch (e) {}
+        }
+        syncBadgesFallback([]);
+      }
+
+      function findProduct(id) {
+        return allProducts.find(function (p) { return String(p.id) === String(id); }) || null;
+      }
+
+      function normalizeCartRows() {
+        var raw = readCart();
+        return raw.map(function (entry, idx) {
+          var id = typeof entry === "object" && entry !== null ? (entry.id != null ? entry.id : entry.productId) : entry;
+          var product = findProduct(id);
+          var size = typeof entry === "object" && entry !== null && entry.size
+            ? String(entry.size)
+            : ((product && Array.isArray(product.sizes) && product.sizes[0]) || "M");
+          var qty = typeof entry === "object" && entry !== null
+            ? Math.max(1, Number(entry.qty || entry.quantity) || 1)
+            : 1;
+          var rawPrice = product
+            ? Number(product.price)
+            : (typeof entry === "object" && entry !== null && entry.price != null ? Number(entry.price) : 0);
+          var price = Number.isNaN(rawPrice) ? 0 : rawPrice;
+          var name = product && product.name
+            ? String(product.name)
+            : (typeof entry === "object" && entry !== null && entry.name ? String(entry.name) : "Item");
+          var image = product && product.image ? "images/" + encodeURIComponent(product.image) : PLACEHOLDER;
+          var fabric = product && product.fabric ? String(product.fabric) : "";
+
+          return {
+            index: idx,
+            id: id,
+            name: name,
+            size: size,
+            qty: qty,
+            price: price,
+            image: image,
+            fabric: fabric,
+            lineTotal: price * qty
+          };
+        });
+      }
+
+      function updateQty(index, delta) {
+        var items = readCart();
+        if (index < 0 || index >= items.length) return;
+        var currentQty = typeof items[index] === "object" && items[index] !== null
+          ? Math.max(1, Number(items[index].qty || items[index].quantity) || 1)
+          : 1;
+        var nextQty = currentQty + delta;
+
+        if (nextQty <= 0) {
+          items.splice(index, 1);
+          writeCart(items);
+          showToast("Removed item from cart");
+        } else if (typeof items[index] === "object" && items[index] !== null) {
+          items[index].qty = nextQty;
+          if ("quantity" in items[index]) items[index].quantity = nextQty;
+          writeCart(items);
+        } else {
+          items[index] = { id: items[index], qty: nextQty };
+          writeCart(items);
+        }
+
+        renderCart();
+      }
+
+      function removeItem(index) {
+        var items = readCart();
+        if (index < 0 || index >= items.length) return;
+        items.splice(index, 1);
+        writeCart(items);
+        showToast("Removed item from cart");
+        renderCart();
+      }
+
+      function renderCart() {
+        var rows = normalizeCartRows();
+        var rawItems = readCart();
+        syncBadgesFallback(rawItems);
+
+        var cartContent = document.getElementById("cartContent");
+        var emptyState = document.getElementById("emptyCartState");
+        var listEl = document.getElementById("cartItemsList");
+        var countEl = document.getElementById("cartItemCount");
+        var clearBtn = document.getElementById("clearCartBtn");
+        var subtitleEl = document.getElementById("cartSubtitle");
+
+        if (!rows.length) {
+          if (cartContent) cartContent.classList.add("d-none");
+          if (emptyState) emptyState.classList.remove("d-none");
+          if (clearBtn) clearBtn.classList.add("d-none");
+          if (subtitleEl) subtitleEl.textContent = "0 items in your cart";
+          return;
+        }
+
+        if (cartContent) cartContent.classList.remove("d-none");
+        if (emptyState) emptyState.classList.add("d-none");
+        if (clearBtn) clearBtn.classList.remove("d-none");
+
+        var totalUnits = rows.reduce(function (sum, r) { return sum + r.qty; }, 0);
+        var subtotal = rows.reduce(function (sum, r) { return sum + r.lineTotal; }, 0);
+
+        if (countEl) countEl.textContent = totalUnits + (totalUnits === 1 ? " item" : " items");
+        if (subtitleEl) subtitleEl.textContent = totalUnits + (totalUnits === 1 ? " item" : " items") + " ready for checkout";
+
+        if (listEl) {
+          listEl.innerHTML = rows.map(function (r) {
+            return (
+              '<div class="card border-0 shadow-sm p-3">' +
+                '<div class="row g-3 align-items-center">' +
+                  '<div class="col-3 col-sm-2">' +
+                    '<a href="products.html?id=' + encodeURIComponent(r.id) + '">' +
+                      '<img src="' + escapeHtml(r.image) + '" alt="' + escapeHtml(r.name) + '" class="img-fluid rounded fallback-img" style="aspect-ratio:4/5;object-fit:cover;">' +
+                    '</a>' +
+                  '</div>' +
+                  '<div class="col-9 col-sm-5">' +
+                    '<h5 class="mb-1"><a href="products.html?id=' + encodeURIComponent(r.id) + '" class="text-decoration-none text-dark">' + escapeHtml(r.name) + '</a></h5>' +
+                    '<p class="small text-muted mb-1">Size: <strong>' + escapeHtml(r.size) + '</strong>' + (r.fabric ? ' &middot; ' + escapeHtml(r.fabric) : '') + '</p>' +
+                    '<p class="small mb-0 fw-semibold">' + formatRupees(r.price) + ' each</p>' +
+                  '</div>' +
+                  '<div class="col-6 col-sm-3">' +
+                    '<div class="input-group input-group-sm" style="max-width:120px;">' +
+                      '<button type="button" class="btn btn-outline-secondary qty-dec" data-index="' + r.index + '" aria-label="Decrease quantity">-</button>' +
+                      '<span class="input-group-text bg-white flex-grow-1 justify-content-center">' + r.qty + '</span>' +
+                      '<button type="button" class="btn btn-outline-secondary qty-inc" data-index="' + r.index + '" aria-label="Increase quantity">+</button>' +
+                    '</div>' +
+                  '</div>' +
+                  '<div class="col-6 col-sm-2 text-end">' +
+                    '<div class="fw-semibold mb-1">' + formatRupees(r.lineTotal) + '</div>' +
+                    '<button type="button" class="btn btn-link btn-sm text-danger p-0 remove-item" data-index="' + r.index + '">Remove</button>' +
+                  '</div>' +
+                '</div>' +
+              '</div>'
+            );
+          }).join("");
+
+          listEl.querySelectorAll("img.fallback-img").forEach(function (img) {
+            img.addEventListener("error", function () {
+              if (img.src !== PLACEHOLDER) img.src = PLACEHOLDER;
+            }, { once: true });
+          });
+        }
+
+        document.getElementById("subtotalAmount").textContent = formatRupees(subtotal);
+        document.getElementById("shippingAmount").textContent = "Free";
+        document.getElementById("totalAmount").textContent = formatRupees(subtotal);
+      }
+
+      var cartItemsList = document.getElementById("cartItemsList");
+      if (cartItemsList) {
+        cartItemsList.addEventListener("click", function (event) {
+          var dec = event.target.closest(".qty-dec");
+          var inc = event.target.closest(".qty-inc");
+          var rem = event.target.closest(".remove-item");
+          if (dec) updateQty(Number(dec.dataset.index), -1);
+          else if (inc) updateQty(Number(inc.dataset.index), 1);
+          else if (rem) removeItem(Number(rem.dataset.index));
+        });
+      }
+
+      var clearCartBtn = document.getElementById("clearCartBtn");
+      if (clearCartBtn) {
+        clearCartBtn.addEventListener("click", function () {
+          clearAllCartState();
+          showToast("Cart cleared");
+          renderCart();
+        });
+      }
+
+      var checkoutBtn = document.getElementById("checkoutBtn");
+      var checkoutForm = document.getElementById("checkoutForm");
+      var orderSuccessBox = document.getElementById("orderSuccessBox");
+      var checkoutError = document.getElementById("checkoutError");
+
+      if (checkoutBtn) {
+        checkoutBtn.addEventListener("click", function () {
+          var rows = normalizeCartRows();
+          if (!rows.length || !checkoutModal) return;
+          var total = rows.reduce(function (sum, r) { return sum + r.lineTotal; }, 0);
+          if (checkoutForm) checkoutForm.classList.remove("d-none");
+          if (orderSuccessBox) orderSuccessBox.classList.add("d-none");
+          if (checkoutError) checkoutError.classList.add("d-none");
+          document.getElementById("modalOrderTotal").textContent = formatRupees(total);
+          checkoutModal.show();
+        });
+      }
+
+      if (checkoutForm) {
+        checkoutForm.addEventListener("submit", function (event) {
+          event.preventDefault();
+          if (!checkoutForm.checkValidity()) {
+            if (checkoutError) checkoutError.classList.remove("d-none");
+            return;
+          }
+          if (checkoutError) checkoutError.classList.add("d-none");
+
+          var rows = normalizeCartRows();
+          var name = document.getElementById("custName").value.trim();
+          var city = document.getElementById("custCity").value.trim();
+          var payMode = document.querySelector('input[name="payMode"]:checked').value;
+          var orderId = "MB-" + Math.floor(100000 + Math.random() * 900000);
+          var total = rows.reduce(function (sum, r) { return sum + r.lineTotal; }, 0);
+
+          var itemsHtml = rows.map(function (r) {
+            return '<div class="d-flex justify-content-between mb-1">' +
+              '<span>' + escapeHtml(r.name) + ' (' + escapeHtml(r.size) + ') &times; ' + r.qty + '</span>' +
+              '<strong>' + formatRupees(r.lineTotal) + '</strong>' +
+            '</div>';
+          }).join("") +
+          '<hr class="my-2"><div class="d-flex justify-content-between fw-semibold"><span>Total</span><span>' + formatRupees(total) + '</span></div>';
+
+          document.getElementById("orderSuccessMeta").textContent =
+            "Order " + orderId + " for " + name + " (" + city + ") • " + payMode;
+          document.getElementById("orderSuccessItems").innerHTML = itemsHtml;
+
+          clearAllCartState();
+          renderCart();
+          checkoutForm.reset();
+          checkoutForm.classList.add("d-none");
+          if (orderSuccessBox) orderSuccessBox.classList.remove("d-none");
+        });
+      }
+
+      var newsletterForm = document.querySelector(".site-footer form");
+      if (newsletterForm) {
+        newsletterForm.addEventListener("submit", function (event) {
+          event.preventDefault();
+          var input = newsletterForm.querySelector('input[type="email"]');
+          if (input && input.value.trim()) {
+            showToast("Subscribed to Megha Boutique updates!");
+            input.value = "";
+          }
+        });
+      }
+
+      var topBtn = document.getElementById("topBtn");
+      var siteNav = document.getElementById("mainNav");
+      window.addEventListener("scroll", function () {
+        if (topBtn) topBtn.style.display = window.scrollY > 200 ? "block" : "none";
+        if (siteNav) {
+          if (window.scrollY > 100) siteNav.classList.add("shrink");
+          else if (window.scrollY < 20) siteNav.classList.remove("shrink");
+        }
+      });
+      if (topBtn) {
+        topBtn.addEventListener("click", function () { window.scrollTo(0, 0); });
+      }
+
+      renderCart();
+    })();
+  </script>
+</body>
+</html>
